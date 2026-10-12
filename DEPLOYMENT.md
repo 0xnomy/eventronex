@@ -59,4 +59,3 @@ PORT=3000 npm run start   # put behind nginx/Caddy and a process manager such as
 - Projects: `src/content/projects.ts` (alt text in `src/content/alts.ts`)
 - Team, clients, services, process steps: the other files in `src/content/`
 - Images live in `public/images/`. To use higher-resolution photos, **replace the file with the same name**: sizes and blur placeholders are regenerated automatically on the next build (`npm run images:meta` does it manually).
-- Company profile PDF: place it at `public/eventronex-company-profile.pdf`.

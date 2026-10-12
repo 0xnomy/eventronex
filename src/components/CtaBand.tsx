@@ -1,14 +1,12 @@
-import { site, whatsappHref } from "@/content/site";
+import { whatsappHref } from "@/content/site";
 import { LowPolyBackground } from "./LowPolyBackground";
 import { Doodle } from "./Doodle";
 import { PngDoodle } from "./PngDoodle";
 
 export function CtaBand({
   title = "Let's make this a crescendo of success together!",
-  showProfile = true,
 }: {
   title?: string;
-  showProfile?: boolean;
 }) {
   return (
     <LowPolyBackground className="overflow-hidden py-20 md:py-28" inner="relative">
@@ -24,11 +22,6 @@ export function CtaBand({
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-yellow -rotate-1">
             Chat on WhatsApp for a quote
           </a>
-          {showProfile && (
-            <a href={site.companyProfilePdf} download className="btn btn-ghost">
-              Download company profile
-            </a>
-          )}
         </div>
       </div>
     </LowPolyBackground>

@@ -34,7 +34,6 @@ export const site = {
     // TODO: confirm the Instagram handle
     instagram: "https://www.instagram.com/eventronex",
   },
-  companyProfilePdf: "/eventronex-company-profile.pdf",
   offices: [
     {
       city: "Karachi",

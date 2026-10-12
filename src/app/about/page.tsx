@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { site } from "@/content/site";
+import { site, whatsappHref } from "@/content/site";
 import { whyUs } from "@/content/process";
 import { pageMetadata } from "@/lib/seo";
 import { Img } from "@/components/Img";
@@ -30,8 +30,8 @@ export default function AboutPage() {
             <SectionHeading as="h1" title="Hello, we're EventroneX" className="mb-8 md:mb-10" />
             <p className="text-lg leading-relaxed sm:text-xl">{site.about}</p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a href={site.companyProfilePdf} download className="btn btn-yellow -rotate-1">
-                Download company profile
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-yellow -rotate-1">
+                Get a quote on WhatsApp
               </a>
               <a href="#team" className="btn btn-ghost">
                 Meet the team
@@ -120,7 +120,7 @@ export default function AboutPage() {
         <LogoGrid />
       </NotebookSection>
 
-      <CtaBand showProfile={false} />
+      <CtaBand />
     </>
   );
 }
