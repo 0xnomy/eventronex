@@ -10,7 +10,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppFab";
 export const metadata = pageMetadata({
   title: "Contact Us: Get a Quote on WhatsApp",
   description:
-    "Chat with EventroneX on WhatsApp for a quote on your wedding, corporate event or brand activation in Lahore, Karachi, Islamabad or anywhere in Pakistan. +92 348 5139418.",
+    "Chat with EventroneX on WhatsApp for a quote on your corporate event, conference, brand activation, marketing campaign or corporate gifts in Lahore, Karachi, Islamabad or anywhere in Pakistan. +92 348 5139418.",
   path: "/contact",
 });
 
@@ -46,8 +46,8 @@ export default function ContactPage() {
             Get a quote on WhatsApp
           </h2>
           <p className="mt-5 max-w-xl text-lg text-ink-soft">
-            Weddings, corporate events, brand activations, production or digital marketing: tell us what you have in
-            mind and we&apos;ll put together the best quote in the market.
+            Corporate events, conferences, brand activations, digital campaigns, branding or customized merchandise
+            and corporate gifts: tell us what you have in mind and we&apos;ll put together the best quote in the market.
           </p>
 
           <ol className="mt-8 space-y-4">
