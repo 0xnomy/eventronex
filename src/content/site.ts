@@ -64,6 +64,8 @@ export const whatsappHref = `https://wa.me/${site.whatsapp.number}?text=${encode
 export const nav = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
+  { href: "/merchandise", label: "Merch" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/process", label: "Process" },
   { href: "/contact", label: "Contact" },

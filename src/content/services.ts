@@ -9,6 +9,8 @@ export type Service = {
   photo: string;
   photoAlt: string;
   projects: string[]; // project slugs that show this pillar in action
+  /** Optional dedicated page this service's "Learn more" link should point to, instead of /services#id. */
+  href?: string;
 };
 
 export const services: Service[] = [
@@ -103,6 +105,7 @@ export const services: Service[] = [
     photo: "/images/projects/merchandise/event-04.png",
     photoAlt: "Corporate gift kit with hoodie, cap, socks, notebook and tote",
     projects: ["merchandise", "startup-summit-2025-gb", "built-by-her"],
+    href: "/merchandise",
   },
   {
     id: "brand-activations",

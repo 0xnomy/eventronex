@@ -64,6 +64,11 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
+                {s.href && (
+                  <Link href={s.href} className="btn btn-ink mt-8 inline-flex">
+                    See the catalogue →
+                  </Link>
+                )}
               </div>
               <div className={cn("relative", flip && "lg:order-1")}>
                 <div className={cn("polaroid pb-[0.6rem]", flip ? "rotate-2" : "-rotate-2")}>

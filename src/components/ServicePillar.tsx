@@ -97,7 +97,7 @@ export function ServicePillar({ service: s, index, compact, className }: Props) 
         )}
       </ul>
       {compact && (
-        <Link href={`/services#${s.id}`} className="link-underline mt-auto pt-6 font-semibold">
+        <Link href={s.href ?? `/services#${s.id}`} className="link-underline mt-auto pt-6 font-semibold">
           Learn more →
         </Link>
       )}

@@ -66,16 +66,18 @@ export default function HomePage() {
         <div className="relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
           <div className="relative">
             <Highlight rotate={-2} className="text-xs sm:text-sm">
-              Event Management & Marketing Solutions
+              Events. Marketing. Experiences. All Under One Roof.
             </Highlight>
-            <h1 className="hand-title relative mt-6 text-[3.4rem] text-ink sm:text-7xl xl:text-8xl">
+            <h1 className="hand-title relative mt-6 text-[2.75rem] leading-[1.1] text-ink sm:text-6xl xl:text-7xl">
+              We Create{" "}
               <span className="relative inline-block">
-                Events
-                <Doodle name="burst" trigger="mount" delay={1.6} strokeWidth={5} color="var(--logo-orange)" className="absolute -right-12 -top-7 h-12 w-12 sm:-right-14 sm:h-14 sm:w-14" />
-              </span>{" "}
-              people{" "}
+                Experiences
+                <Doodle name="burst" trigger="mount" delay={1.6} strokeWidth={5} color="var(--logo-orange)" className="absolute -right-10 -top-7 h-10 w-10 sm:-right-12 sm:h-12 sm:w-12" />
+              </span>
+              .<br />
+              You Create{" "}
               <span className="relative inline-block whitespace-nowrap">
-                never forget
+                Memories
                 <Doodle
                   name="underline"
                   trigger="mount"
@@ -86,17 +88,20 @@ export default function HomePage() {
                   className="absolute -bottom-2 left-0 h-auto w-full"
                 />
               </span>
+              .
             </h1>
             <p className="mt-8 max-w-xl text-xl leading-relaxed text-ink sm:text-2xl">
-              We Imagine. We Design. We Execute. Corporate events, conferences, brand activations, digital
-              campaigns and custom merchandise, from Lahore, Karachi and Islamabad to anywhere in Pakistan.
+              From spectacular events to powerful brand campaigns, EventroneX turns bold ideas into unforgettable
+              experiences. We bring together creative design, seamless execution, strategic marketing, and
+              customized brand merchandise to make your brand stand out.
             </p>
+            <p className="hand-title mt-5 text-2xl text-brush-purple sm:text-3xl">Let&apos;s create something extraordinary.</p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link href="/work" className="btn btn-ink">
                 View our work
               </Link>
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-yellow -rotate-1">
-                Get a quote on WhatsApp
+                Get a Quote on WhatsApp
               </a>
             </div>
             <Doodle name="curlyArrow" trigger="mount" delay={2} strokeWidth={4} className="absolute -bottom-16 right-6 hidden h-16 w-28 text-ink lg:block" />
@@ -118,6 +123,42 @@ export default function HomePage() {
           </h2>
         </div>
         <LogoMarquee />
+      </section>
+
+      {/* 2.5 Showreel */}
+      <section aria-labelledby="showreel-title" className="relative overflow-hidden py-20 md:py-28">
+        <PngDoodle name="clouds" className="absolute left-4 top-6 hidden h-14 w-44 opacity-60 md:block" />
+        <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
+          <Highlight rotate={2} className="text-xs sm:text-sm">
+            Watch us in action
+          </Highlight>
+          <h2 id="showreel-title" className="hand-title relative mt-6 inline-block text-4xl text-ink sm:text-5xl">
+            The magic behind the madness
+            <Doodle
+              name="underlineLong"
+              trigger="mount"
+              strokeWidth={3.5}
+              color="var(--logo-coral)"
+              className="absolute -bottom-4 left-0 h-auto w-full"
+            />
+          </h2>
+          <div className="relative mt-12">
+            <div className="polaroid -rotate-1 pb-[0.6rem]">
+              <div className="relative aspect-video overflow-hidden">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/7TsNsXE62yA"
+                  title="EventroneX showreel"
+                  className="absolute inset-0 h-full w-full"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+            <Doodle name="star" color="var(--logo-amber)" strokeWidth={4} className="absolute -right-3 -top-7 h-12 w-12 sm:-right-6" />
+            <Doodle name="sparkle" color="var(--brush-purple)" strokeWidth={3} className="absolute -bottom-5 left-2 h-10 w-10" />
+          </div>
+        </div>
       </section>
 
       {/* 3. What we do best */}
