@@ -13,9 +13,9 @@ import { PngDoodle } from "@/components/PngDoodle";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata = pageMetadata({
-  title: "Services: Event Management, Production & Digital Marketing",
+  title: "Services: Event Management & Marketing Solutions",
   description:
-    "Event concept and design, venue and vendor management, staging, AV and lighting, rigging, plus content, social media, influencer and PR campaigns. EventroneX does it all in-house.",
+    "Event management and execution, event design and production, digital marketing, branding, customized merchandise and corporate gifts, brand activations and corporate communications. EventroneX does it all in-house.",
   path: "/services",
 });
 
@@ -28,7 +28,7 @@ export default function ServicesPage() {
           <SectionHeading
             as="h1"
             title="What we do best?"
-            intro="Three pillars, one team. Pick one, or let us handle the whole show, from the first post to the final bow."
+            intro="We Imagine. We Design. We Execute. Pick one service, or let one team handle the whole show, from the first concept to the final bow."
           />
           <nav aria-label="Services on this page">
             <ul className="flex flex-wrap gap-3">

@@ -14,8 +14,7 @@ export function Footer() {
               <Logo variant="stacked" className="w-28" />
             </Link>
             <p className="mt-6 max-w-sm text-ink-soft">
-              Event management, production and digital marketing, from Karachi, Lahore and Islamabad to anywhere in
-              Pakistan.
+              Event management and marketing solutions, from Karachi, Lahore and Islamabad to anywhere in Pakistan.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost px-4 py-2 text-sm">

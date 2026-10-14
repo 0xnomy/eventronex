@@ -26,6 +26,32 @@ const icons: Record<IconName, React.ReactNode> = {
       <path d="M20 26 L20 52 M12 52 L28 52" />
     </>
   ),
+  pen: (
+    <>
+      <path d="M44 10 L54 20 L24 50 L12 52 L14 40 Z" />
+      <path d="M38 16 L48 26 M14 40 L24 50" />
+    </>
+  ),
+  gift: (
+    <>
+      <rect x="12" y="26" width="40" height="10" rx="2" />
+      <path d="M16 36 L16 54 L48 54 L48 36 M32 26 L32 54" />
+      <path d="M32 26 C 26 14 14 16 20 24 C 22 26 28 26 32 26 C 36 26 42 26 44 24 C 50 16 38 14 32 26 Z" />
+    </>
+  ),
+  sparkle: (
+    <>
+      <path d="M26 10 C 28 24 30 26 44 28 C 30 30 28 32 26 46 C 24 32 22 30 8 28 C 22 26 24 24 26 10 Z" />
+      <path d="M46 38 C 47 45 48 46 55 47 C 48 48 47 49 46 56 C 45 49 44 48 37 47 C 44 46 45 45 46 38 Z" />
+    </>
+  ),
+  chat: (
+    <>
+      <path d="M10 14 L42 14 L42 36 L22 36 L14 44 L14 36 L10 36 Z" />
+      <path d="M46 24 L54 24 L54 46 L50 46 L50 52 L42 46 L28 46 L28 40" />
+      <path d="M18 22 L34 22 M18 28 L30 28" />
+    </>
+  ),
 };
 
 export function ServiceIcon({ name, className }: { name: IconName; className?: string }) {
@@ -42,7 +68,7 @@ type Props = { service: Service; index: number; compact?: boolean; className?: s
 
 /** Service card: dark icon circle, highlighter title, sub-service list. */
 export function ServicePillar({ service: s, index, compact, className }: Props) {
-  const items = compact ? s.items.slice(0, 5) : s.items;
+  const items = compact ? s.items.slice(0, 4) : s.items;
   return (
     <article
       className={cn(
@@ -56,7 +82,7 @@ export function ServicePillar({ service: s, index, compact, className }: Props) 
           {s.title}
         </Highlight>
       </h3>
-      <p className="mt-4 text-ink-soft">{s.blurb}</p>
+      {!compact && <p className="mt-4 text-ink-soft">{s.blurb}</p>}
       <ul className="mt-5 space-y-2 text-[0.95rem]">
         {items.map((it) => (
           <li key={it} className="flex gap-2.5">
@@ -72,7 +98,7 @@ export function ServicePillar({ service: s, index, compact, className }: Props) 
       </ul>
       {compact && (
         <Link href={`/services#${s.id}`} className="link-underline mt-auto pt-6 font-semibold">
-          More on {s.title.toLowerCase()} →
+          Learn more →
         </Link>
       )}
     </article>

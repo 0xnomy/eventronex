@@ -13,12 +13,12 @@ const mapsSearch = (q: string) =>
 
 export const site = {
   name: "EventroneX",
-  tagline: "Planning Experiences",
+  tagline: "We Imagine. We Design. We Execute.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://eventronex.com",
   description:
-    "EventroneX is an event management, production and digital marketing agency planning weddings, corporate events, brand activations and exhibitions across Lahore, Karachi and Islamabad, with services nationwide.",
+    "EventroneX is a full-service event management and marketing company: corporate events, conferences, exhibitions, brand activations, digital campaigns and customized merchandise across Lahore, Karachi and Islamabad, with services nationwide.",
   about:
-    "We at EventroneX are event creators with a passion for perfection, attention to detail and willingness to go an extra mile to create personalized experiences for our clients. We operate in three big cities, Islamabad, Lahore and Karachi, and provide services nationwide. Our innovative approach and meticulous planning ensure every detail is perfect, leaving you with unforgettable moments to cherish.",
+    "EventroneX is a full-service event management and marketing company that brings brands to life through creative experiences and strategic communication. From corporate events and conferences to integrated marketing campaigns and customized brand merchandise, we combine creativity, strategy and seamless execution to deliver experiences that connect brands with their audiences. We operate in Islamabad, Lahore and Karachi and provide services nationwide.",
   email: "eventronex@gmail.com",
   phones: [
     { display: "+92 348 5139418", tel: "+923485139418" },

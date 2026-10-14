@@ -16,7 +16,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata = pageMetadata({
   title: "About Us: Event Creators in Islamabad, Lahore & Karachi",
   description:
-    "Meet EventroneX: event creators with a passion for perfection, operating in Islamabad, Lahore and Karachi and serving clients nationwide.",
+    "Meet EventroneX: a full-service event management and marketing company operating in Islamabad, Lahore and Karachi and serving clients nationwide.",
   path: "/about",
 });
 

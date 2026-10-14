@@ -66,7 +66,7 @@ export default function HomePage() {
         <div className="relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
           <div className="relative">
             <Highlight rotate={-2} className="text-xs sm:text-sm">
-              Event management · Production · Digital marketing
+              Event Management & Marketing Solutions
             </Highlight>
             <h1 className="hand-title relative mt-6 text-[3.4rem] text-ink sm:text-7xl xl:text-8xl">
               <span className="relative inline-block">
@@ -88,8 +88,8 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mt-8 max-w-xl text-xl leading-relaxed text-ink sm:text-2xl">
-              Weddings, corporate events, brand activations and production across Lahore, Karachi and
-              Islamabad. Message us on WhatsApp for a quote.
+              We Imagine. We Design. We Execute. Corporate events, conferences, brand activations, digital
+              campaigns and custom merchandise, from Lahore, Karachi and Islamabad to anywhere in Pakistan.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link href="/work" className="btn btn-ink">
@@ -125,12 +125,18 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
             title="What we do best?"
-            intro="Three crafts under one roof, so your event, its look and its buzz all come from the same sketchbook."
+            intro="Seven services under one roof, so your event, your brand and your campaign all come from the same sketchbook."
           />
           <PngDoodle name="clouds" className="absolute right-6 top-16 hidden h-16 w-52 md:block" />
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
-              <ServicePillar key={s.id} service={s} index={i} compact className={cn(i === 1 && "md:mt-10")} />
+              <ServicePillar
+                key={s.id}
+                service={s}
+                index={i}
+                compact
+                className={cn(i === services.length - 1 && "md:col-span-2 lg:col-span-1 lg:col-start-2")}
+              />
             ))}
           </div>
         </div>

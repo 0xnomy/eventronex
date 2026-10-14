@@ -26,7 +26,7 @@ const publicSans = Public_Sans({
   display: "swap",
 });
 
-const defaultTitle = "EventroneX | Event Management, Weddings & Production in Lahore, Karachi & Islamabad";
+const defaultTitle = "EventroneX | Event Management & Marketing Solutions in Lahore, Karachi & Islamabad";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -43,6 +43,10 @@ export const metadata: Metadata = {
     "event production",
     "exhibition booth design",
     "digital marketing agency",
+    "corporate events and conferences",
+    "corporate gifts Pakistan",
+    "customized merchandise",
+    "experiential marketing",
   ],
   alternates: { canonical: "/" },
   openGraph: {
