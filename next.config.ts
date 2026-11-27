@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Portable output: runs with `next start` on any Node 20+ host (Vercel, Hostinger, VPS).
+  // Portable output: runs with `next start` on any Node 20.9+ host (Vercel, Hostinger, VPS).
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],

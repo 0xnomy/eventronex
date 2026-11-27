@@ -2,12 +2,33 @@
 
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { budgetRanges, cities, contactSchema, eventTypes, guestRanges } from "@/lib/contact-schema";
+import { budgetRanges, cities, contactSchema, eventTypes, guestRanges, type ContactData } from "@/lib/contact-schema";
+import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Doodle } from "./Doodle";
 
 type Errors = Partial<Record<string, string>>;
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sent";
+
+/** Turns the inquiry into a plain-text message for WhatsApp or email. No server or mailbox involved. */
+function inquiryText(d: ContactData) {
+  const rows: [string, string | undefined][] = [
+    ["Name", d.name],
+    ["Email", d.email],
+    ["Phone", d.phone],
+    ["Event type", d.eventType],
+    ["City", d.city || undefined],
+    ["Tentative date", d.date || undefined],
+    ["Approx. guests", d.guests || undefined],
+    ["Budget (PKR)", d.budget || undefined],
+  ];
+  const lines = rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+  return [`Hi ${site.name}! New event inquiry:`, "", ...lines, ...(d.message ? ["", d.message] : [])].join("\n");
+}
+
+const whatsappLink = (text: string) => `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
+const mailLink = (subject: string, body: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 const input =
   "mt-1.5 block w-full rounded-md border-2 border-ink/80 bg-white px-3.5 py-3 text-base text-ink placeholder:text-ink/45 transition-shadow focus:border-ink focus:shadow-[3px_3px_0_var(--highlight)] focus:outline-none aria-[invalid=true]:border-logo-coral";
@@ -55,7 +76,7 @@ function Field({
 export function InquiryForm({ className }: { className?: string }) {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [serverMsg, setServerMsg] = useState("");
+  const [links, setLinks] = useState({ whatsapp: "", email: "" });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,6 +84,8 @@ export function InquiryForm({ className }: { className?: string }) {
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     const parsed = contactSchema.safeParse(data);
     if (!parsed.success) {
+      // A filled honeypot means a bot: quietly do nothing.
+      if (parsed.error.issues.some((i) => i.path[0] === "website")) return;
       const next: Errors = {};
       for (const issue of parsed.error.issues) {
         const k = String(issue.path[0]);
@@ -74,26 +97,13 @@ export function InquiryForm({ className }: { className?: string }) {
       return;
     }
     setErrors({});
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = (await res.json().catch(() => ({}))) as { error?: string; fields?: Errors };
-      if (!res.ok) {
-        if (json.fields) setErrors(json.fields);
-        setServerMsg(json.error ?? "Something went wrong. Please try again or WhatsApp us.");
-        setStatus("error");
-        return;
-      }
-      form.reset();
-      setStatus("sent");
-    } catch {
-      setServerMsg("We couldn't reach the server. Check your connection, or WhatsApp us instead.");
-      setStatus("error");
-    }
+    const d = parsed.data;
+    const text = inquiryText(d);
+    const subject = `New inquiry: ${d.eventType}${d.city ? ` in ${d.city}` : ""} from ${d.name}`;
+    setLinks({ whatsapp: whatsappLink(text), email: mailLink(subject, text) });
+    window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
+    form.reset();
+    setStatus("sent");
   }
 
   return (
@@ -110,9 +120,19 @@ export function InquiryForm({ className }: { className?: string }) {
             ref={(el) => el?.focus()}
           >
             <Doodle name="heart" trigger="mount" color="var(--logo-coral)" strokeWidth={4} className="h-28 w-28" duration={1.2} />
-            <p className="hand-title mt-6 text-5xl sm:text-6xl">Thank you! We&apos;ll get back to you soon ♥</p>
-            <p className="mt-4 text-ink-soft">Can&apos;t wait? Ping us on WhatsApp and we&apos;ll start doodling right away.</p>
-            <button type="button" onClick={() => setStatus("idle")} className="btn btn-ghost mt-8">
+            <p className="hand-title mt-6 text-5xl sm:text-6xl">Almost there! Hit send in WhatsApp ♥</p>
+            <p className="mt-4 text-ink-soft">
+              We&apos;ve put your details into a WhatsApp message. If it didn&apos;t open, use one of these:
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-yellow">
+                Open WhatsApp
+              </a>
+              <a href={links.email} className="btn btn-ghost">
+                Send by email instead
+              </a>
+            </div>
+            <button type="button" onClick={() => setStatus("idle")} className="mt-6 text-sm underline">
               Send another inquiry
             </button>
           </motion.div>
@@ -202,12 +222,15 @@ export function InquiryForm({ className }: { className?: string }) {
             </div>
 
             <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
-              <button type="submit" disabled={status === "sending"} className="btn btn-yellow -rotate-1 disabled:opacity-70">
-                {status === "sending" ? "Sending…" : "Send inquiry"}
+              <button type="submit" className="btn btn-yellow -rotate-1">
+                Send via WhatsApp
                 <Doodle name="arrow" strokeWidth={8} className="h-4 w-8" trigger="mount" />
               </button>
-              <p aria-live="polite" className={cn("text-sm", status === "error" ? "font-semibold text-[#b3261e]" : "text-ink-soft")}>
-                {status === "error" ? serverMsg : "Prefer to chat? The green button opens WhatsApp."}
+              <p className="text-sm text-ink-soft">
+                Opens WhatsApp with your details filled in. Prefer email?{" "}
+                <a href={`mailto:${site.email}`} className="underline">
+                  {site.email}
+                </a>
               </p>
             </div>
           </motion.form>
