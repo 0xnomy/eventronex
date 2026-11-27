@@ -3,7 +3,7 @@
 The site is a standard Next.js app with no database and no Vercel-only features. Every page is
 statically generated at build time; the only server code is the contact form
 (`/api/contact`) and Next's image optimiser (powered by `sharp`). Anything that can run
-`npm run build && npm run start` on **Node 20+** can host it.
+`npm run build && npm run start` on **Node 24+** can host it.
 
 ## Environment variables
 
@@ -35,7 +35,7 @@ Note: on Vercel the contact form's rate limiter is in-memory per serverless inst
 1. In hPanel open **Websites → Add website → Node.js app** (or **Advanced → Node.js** on VPS / Cloud plans).
 2. Connect the Git repository, or upload the project (without `node_modules` and `.next`).
 3. Settings:
-   - **Node version:** 20 (or 22)
+   - **Node version:** 24 (LTS; 26 also works if offered)
    - **Install command:** `npm install`
    - **Build command:** `npm run build`
    - **Start command:** `npm run start`
@@ -47,7 +47,7 @@ Note: on Vercel the contact form's rate limiter is in-memory per serverless inst
 ### On a plain VPS (any provider)
 
 ```bash
-nvm use            # reads .nvmrc → Node 20
+nvm use            # reads .nvmrc → Node 24
 npm ci
 npm run build
 PORT=3000 npm run start   # put behind nginx/Caddy and a process manager such as pm2
