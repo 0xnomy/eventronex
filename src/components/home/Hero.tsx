@@ -29,13 +29,8 @@ export function Hero({ reel }: { reel: ReelItem[] }) {
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(255,90,31,0.22),transparent_50%),radial-gradient(ellipse_at_10%_90%,rgba(169,139,255,0.14),transparent_45%)]" />
       <SparkTrail className="relative min-h-svh">
         <motion.div style={{ y, opacity: fade }} className="shell relative z-10 flex min-h-svh flex-col justify-end pb-10 pt-[calc(var(--header-h)+2.5rem)]">
-          <motion.div {...fadeIn(0.1)} className="mb-8 flex flex-wrap items-center gap-3">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hot opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-hot" />
-            </span>
-            <h1 className="label text-bone-soft">Event management company in Islamabad, Lahore &amp; Karachi</h1>
-          </motion.div>
+          {/* Visually hidden: keeps the page's H1 for search engines without showing the label. */}
+          <h1 className="sr-only">Event management company in Islamabad, Lahore &amp; Karachi</h1>
 
           <div className="grid items-end gap-10 lg:grid-cols-[1fr_minmax(17rem,19rem)] xl:grid-cols-[1fr_minmax(18rem,21rem)]">
             <motion.div style={{ scale: titleScale }} className="display origin-bottom-left">
