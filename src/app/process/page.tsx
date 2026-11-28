@@ -1,12 +1,9 @@
 import { processSteps } from "@/content/process";
 import { pageMetadata } from "@/lib/seo";
-import { LowPolyBackground } from "@/components/LowPolyBackground";
-import { NotebookSection } from "@/components/NotebookSection";
-import { SectionHeading } from "@/components/SectionHeading";
+import { PageHero } from "@/components/PageHero";
 import { ProcessPath } from "@/components/ProcessPath";
-import { PngDoodle } from "@/components/PngDoodle";
-import { Doodle } from "@/components/Doodle";
 import { CtaBand } from "@/components/CtaBand";
+import { SplitText } from "@/components/fx/SplitText";
 
 export const metadata = pageMetadata({
   title: "Our Process: 11 Steps from First Doodle to Final Archive",
@@ -18,23 +15,23 @@ export const metadata = pageMetadata({
 export default function ProcessPage() {
   return (
     <>
-      <LowPolyBackground className="overflow-hidden py-16 md:py-24" inner="relative">
-        <div className="max-w-3xl rounded-2xl bg-paper/88 p-6 shadow-xl backdrop-blur-sm sm:p-10">
-          <SectionHeading
-            as="h1"
-            title="Our workflow"
-            className="mb-6 md:mb-8"
-            intro="Eleven steps, one sketchbook. Scroll down and watch the plan come together, dot by dot."
-          />
-          <Doodle name="arrowDown" trigger="mount" delay={1} strokeWidth={4} className="h-20 w-10 text-ink" />
-        </div>
-        <PngDoodle name="birds" className="absolute right-8 top-6 hidden h-16 w-44 md:block" />
-      </LowPolyBackground>
+      <PageHero
+        kicker="Process — 11 steps"
+        title="Our *workflow*"
+        intro="Eleven steps, one sketchbook. Scroll down and watch the plan come together, dot by dot."
+        marquee="Eleven steps, one sketchbook"
+      />
 
-      <NotebookSection aria-label="The eleven steps" className="overflow-hidden">
-        <ProcessPath steps={processSteps} className="mx-auto max-w-5xl" />
-        <p className="hand-title mt-20 text-center text-4xl">…and then we plan the next one together.</p>
-      </NotebookSection>
+      <section aria-label="The eleven steps" className="grid-bg relative overflow-hidden py-24 md:py-32">
+        <div className="shell">
+          <ProcessPath steps={processSteps} className="mx-auto max-w-5xl" />
+          <SplitText
+            as="p"
+            text="…and then we plan the *next one* together."
+            className="display mx-auto mt-28 max-w-4xl text-center text-5xl sm:text-7xl"
+          />
+        </div>
+      </section>
 
       <CtaBand title="Ready for step 01?" />
     </>

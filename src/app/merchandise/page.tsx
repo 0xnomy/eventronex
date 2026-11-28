@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { merchItems, merchCategories } from "@/content/merchandise";
-import { site } from "@/content/site";
+import { waHref } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { Img } from "@/components/Img";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Highlight } from "@/components/Highlight";
-import { Doodle } from "@/components/Doodle";
-import { PngDoodle } from "@/components/PngDoodle";
+import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
+import { Reveal } from "@/components/fx/Motion";
 
 export const metadata = pageMetadata({
   title: "Customized Merchandise & Corporate Gifts",
@@ -16,92 +14,74 @@ export const metadata = pageMetadata({
   path: "/merchandise",
 });
 
-const waHref = (text: string) => `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
 
 export default function MerchandisePage() {
   return (
     <>
-      <section className="notebook notebook-spiral relative overflow-hidden pb-10 pt-14 md:pt-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pl-20">
-          <PngDoodle name="rain-lines" className="absolute right-10 top-10 hidden h-40 w-28 opacity-60 md:block" />
-          <Highlight rotate={-2} className="text-xs sm:text-sm">
-            Customized Merchandise & Corporate Gifts
-          </Highlight>
-          <SectionHeading
-            as="h1"
-            className="mt-6"
-            title="Merch people actually keep"
-            intro="Branded corporate goodies, promotional merchandise, customized gift boxes, welcome kits, employee gifts, event giveaways and personalized merchandise, designed to showcase your brand and leave a lasting impression."
-          />
-          <ul className="flex flex-wrap gap-2.5">
-            {merchCategories.map((c, i) => (
-              <li
-                key={c}
-                className="rounded-full border-2 border-ink bg-white px-4 py-1.5 text-sm font-semibold"
-                style={{ transform: `rotate(${i % 2 ? 1 : -1}deg)` }}
-              >
-                {c}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <PageHero
+        kicker="Customized Merchandise & Corporate Gifts"
+        title="Merch people *actually keep*"
+        intro="Branded corporate goodies, promotional merchandise, customized gift boxes, welcome kits, employee gifts, event giveaways and personalized merchandise, designed to showcase your brand and leave a lasting impression."
+        marquee="Merch people actually keep"
+      >
+        <ul className="flex flex-wrap gap-2">
+          {merchCategories.map((c) => (
+            <li key={c} className="label rounded-full border border-line px-4 py-2 text-bone transition-colors hover:border-hot hover:text-hot">
+              {c}
+            </li>
+          ))}
+        </ul>
+      </PageHero>
 
-      <section className="relative py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="relative py-20 md:py-28">
+        <div className="shell">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {merchItems.map((m, i) => (
-              <article
-                key={m.slug}
-                className="flex flex-col overflow-hidden rounded-lg border-2 border-ink bg-white shadow-[6px_6px_0_var(--ink)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-0.5deg]"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-ink">
-                  <Img
-                    src={m.photo}
-                    alt={m.photoAlt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                  <Doodle
-                    name="sparkle"
-                    color="var(--logo-amber)"
-                    strokeWidth={4}
-                    className="absolute -right-2 -top-2 h-9 w-9"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h2 className="hand-title text-2xl">{m.name}</h2>
-                  <p className="mt-2 flex-1 text-ink-soft">{m.blurb}</p>
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {m.categories.map((c) => (
-                      <li key={c} className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-semibold text-ink-soft">
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-5 flex items-center justify-between gap-3">
-                    <span className="font-punch text-sm font-extrabold uppercase tracking-wide text-ink-soft">
-                      Price on request
+              <Reveal key={m.slug} delay={(i % 3) * 0.08} className="h-full">
+                <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-ink-2 transition-colors duration-500 hover:border-hot">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Img
+                      src={m.photo}
+                      alt={m.photoAlt}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110 group-hover:rotate-1"
+                    />
+                    <span className="label absolute left-4 top-4 rounded-full bg-ink/70 px-2.5 py-1 text-bone backdrop-blur">
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                    <a
-                      href={waHref(`Hi EventroneX! I'd like a quote for the "${m.name}".`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-yellow -rotate-1 px-4 py-2 text-sm"
-                    >
-                      Ask for a quote
-                    </a>
                   </div>
-                </div>
-              </article>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h2 className="display text-3xl transition-colors group-hover:text-hot">{m.name}</h2>
+                    <p className="mt-3 flex-1 text-bone-soft">{m.blurb}</p>
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                      {m.categories.map((c) => (
+                        <li key={c} className="rounded-full bg-ink-3 px-2.5 py-1 text-xs text-bone-soft">
+                          {c}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-5">
+                      <span className="label text-bone-soft">Price on request</span>
+                      <a
+                        href={waHref(`Hi EventroneX! I'd like a quote for the "${m.name}".`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-hot min-h-0 px-4 py-2.5"
+                      >
+                        <span>Ask for a quote</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
 
-          <p className="mt-10 max-w-2xl text-ink-soft">
+          <p className="mt-14 max-w-2xl text-lg text-bone-soft">
             Don&apos;t see what you need? We design and source custom merchandise to your brief and budget, from a
             single welcome kit to thousands of event giveaways. Tell us your quantity, branding and deadline on{" "}
-            <Link href="/contact" className="link-underline font-semibold">
+            <Link href="/contact" className="text-hot underline underline-offset-4">
               WhatsApp
             </Link>{" "}
             and we&apos;ll put together a quote.
@@ -109,7 +89,7 @@ export default function MerchandisePage() {
         </div>
       </section>
 
-      <CtaBand title="Let's put your brand on something people keep." />
+      <CtaBand title="Let's put your brand on something people keep." message="Hi EventroneX! I'd like a quote for customized merchandise / corporate gifts." />
     </>
   );
 }

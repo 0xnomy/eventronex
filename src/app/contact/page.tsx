@@ -1,11 +1,9 @@
-import { site, whatsappHref } from "@/content/site";
+import { site, waHref, whatsappHref } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
-import { LowPolyBackground } from "@/components/LowPolyBackground";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Highlight } from "@/components/Highlight";
-import { Doodle } from "@/components/Doodle";
-import { PngDoodle } from "@/components/PngDoodle";
+import { PageHero } from "@/components/PageHero";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
+import { SplitText } from "@/components/fx/SplitText";
+import { Magnetic, Reveal } from "@/components/fx/Motion";
 
 export const metadata = pageMetadata({
   title: "Contact Us: Get a Quote on WhatsApp",
@@ -14,8 +12,7 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-const waLink = (tel: string) =>
-  `https://wa.me/${tel.replace(/\D/g, "")}?text=${encodeURIComponent(site.whatsapp.message)}`;
+const waLink = (tel: string) => waHref(site.whatsapp.message, tel);
 
 const steps = [
   "Tap the button to open WhatsApp",
@@ -25,103 +22,98 @@ const steps = [
 
 export default function ContactPage() {
   return (
-    <LowPolyBackground className="overflow-hidden py-12 md:py-20" inner="relative">
-      <PngDoodle name="heart-balloon" className="absolute -top-2 right-4 hidden h-36 w-24 lg:block" />
-      <div className="mb-10 max-w-3xl rounded-2xl bg-paper/85 px-6 py-6 backdrop-blur-sm sm:px-8">
-        <SectionHeading
-          as="h1"
-          title="Contact Us"
-          className="mb-4 md:mb-6"
-          intro="The quickest way to a quote is WhatsApp. Message us and talk directly to our events team."
-        />
-      </div>
+    <>
+      <PageHero
+        kicker="Contact"
+        title="Contact *Us*"
+        intro="The quickest way to a quote is WhatsApp. Message us and talk directly to our events team."
+        marquee="Say hello"
+      />
 
-      <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr]">
-        <section
-          aria-labelledby="quote-title"
-          className="relative rounded-2xl border-2 border-ink bg-paper p-6 shadow-[6px_6px_0_var(--ink)] sm:p-10"
-        >
-          <Doodle name="burst" color="var(--logo-coral)" strokeWidth={5} className="absolute -left-4 -top-8 h-16 w-16" />
-          <h2 id="quote-title" className="hand-title text-5xl sm:text-6xl">
-            Get a quote on WhatsApp
-          </h2>
-          <p className="mt-5 max-w-xl text-lg text-ink-soft">
-            Corporate events, conferences, brand activations, digital campaigns, branding or customized merchandise
-            and corporate gifts: tell us what you have in mind and we&apos;ll put together the best quote in the market.
-          </p>
+      <section className="relative py-20 md:py-28">
+        <div className="shell grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+          <section aria-labelledby="quote-title" className="hot relative overflow-hidden rounded-[1.75rem] p-7 sm:p-12">
+            <SplitText id="quote-title" text="Get a quote on *WhatsApp*" className="display text-5xl sm:text-7xl" accentClassName="serif-i" />
+            <p className="mt-6 max-w-xl text-lg text-ink/80">
+              Corporate events, conferences, brand activations, digital campaigns, branding or customized merchandise
+              and corporate gifts: tell us what you have in mind and we&apos;ll put together the best quote in the market.
+            </p>
 
-          <ol className="mt-8 space-y-4">
-            {steps.map((s, i) => (
-              <li key={s} className="flex items-center gap-4 text-lg">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[3px] border-ink bg-highlight font-punch text-sm font-extrabold">
-                  0{i + 1}
-                </span>
-                <span>{s}</span>
-              </li>
-            ))}
-          </ol>
-
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn mt-10 w-full -rotate-1 border-ink bg-whatsapp py-5 text-lg text-ink shadow-[5px_5px_0_var(--ink)] hover:-translate-y-0.5 sm:w-auto sm:px-10"
-          >
-            <WhatsAppIcon className="h-7 w-7" />
-            Chat on WhatsApp now
-          </a>
-
-          <div className="mt-10 border-t border-ink/15 pt-6">
-            <p className="font-semibold">Or WhatsApp either number directly:</p>
-            <ul className="mt-3 flex flex-wrap gap-3">
-              {site.phones.map((p) => (
-                <li key={p.tel}>
-                  <a href={waLink(p.tel)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                    <WhatsAppIcon className="h-5 w-5 text-[#128c3e]" />
-                    {p.display}
-                  </a>
+            <ol className="mt-10 border-t border-ink/20">
+              {steps.map((s, i) => (
+                <li key={s}>
+                  <Reveal delay={i * 0.1} y={20} className="flex items-center gap-5 border-b border-ink/20 py-5 text-lg">
+                    <span className="display text-4xl">0{i + 1}</span>
+                    <span>{s}</span>
+                  </Reveal>
                 </li>
               ))}
-            </ul>
-            <p className="mt-5 text-sm text-ink-soft">
-              Prefer email?{" "}
-              <a href={`mailto:${site.email}`} className="link-underline">
-                {site.email}
-              </a>
-            </p>
-          </div>
-        </section>
+            </ol>
 
-        <aside aria-label="Our offices" className="space-y-6">
-          {site.offices.map((o, i) => (
-            <address
-              key={o.city}
-              className="rounded-2xl border-2 border-ink/80 bg-paper/95 p-6 not-italic"
-              style={{ rotate: `${i % 2 ? 0.8 : -0.8}deg` }}
-            >
-              <h2 className="text-base">
-                <Highlight rotate={i % 2 ? 2 : -2}>{o.label}</Highlight>
-              </h2>
-              <p className="mt-3 leading-relaxed">
-                {o.address.map((l) => (
-                  <span key={l} className="block">
-                    {l}
-                  </span>
-                ))}
-              </p>
+            <Magnetic className="mt-10">
               <a
-                href={o.mapsUrl}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline mt-3 inline-flex items-center gap-1 font-semibold"
+                data-cursor="Chat"
+                className="btn btn-ink px-8 py-5 text-sm"
               >
-                Open in Google Maps <span aria-hidden>↗</span>
-                <span className="sr-only">(opens in a new tab)</span>
+                <WhatsAppIcon className="h-6 w-6" />
+                <span>Chat on WhatsApp now</span>
               </a>
-            </address>
-          ))}
-        </aside>
-      </div>
-    </LowPolyBackground>
+            </Magnetic>
+
+            <div className="mt-12 border-t border-ink/20 pt-6">
+              <p className="font-semibold">Or WhatsApp either number directly:</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {site.phones.map((p) => (
+                  <li key={p.tel}>
+                    <a href={waLink(p.tel)} target="_blank" rel="noopener noreferrer" className="btn btn-line min-h-0 py-2.5">
+                      <WhatsAppIcon className="h-4 w-4" />
+                      <span>{p.display}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm text-ink/75">
+                Prefer email?{" "}
+                <a href={`mailto:${site.email}`} className="font-semibold underline underline-offset-4">
+                  {site.email}
+                </a>
+              </p>
+            </div>
+          </section>
+
+          <aside aria-label="Our offices" className="space-y-4">
+            {site.offices.map((o, i) => (
+              <Reveal key={o.city} delay={i * 0.12}>
+                <address className="group relative overflow-hidden rounded-[1.5rem] border border-line p-7 not-italic">
+                  <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-bone transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100" />
+                  <div className="relative transition-colors duration-300 group-hover:text-ink">
+                    <h2 className="display text-4xl">{o.label}</h2>
+                    <p className="mt-4 leading-relaxed opacity-80">
+                      {o.address.map((l) => (
+                        <span key={l} className="block">
+                          {l}
+                        </span>
+                      ))}
+                    </p>
+                    <a
+                      href={o.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="label mt-3 inline-flex min-h-11 items-center gap-1 text-hot"
+                    >
+                      Open in Google Maps <span aria-hidden>↗</span>
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </div>
+                </address>
+              </Reveal>
+            ))}
+          </aside>
+        </div>
+      </section>
+    </>
   );
 }

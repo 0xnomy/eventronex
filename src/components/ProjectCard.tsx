@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { cn } from "@/lib/cn";
 import { Img } from "./Img";
-import { BrushTag } from "./BrushTag";
 
 type Props = {
   project: Project;
@@ -12,49 +11,51 @@ type Props = {
   aspect?: string;
   size?: "md" | "lg";
   priority?: boolean;
-  tilt?: number;
+  index?: number;
 };
 
-export function ProjectCard({ project: p, sizes, className, aspect = "aspect-[4/3]", size = "md", priority, tilt = 0 }: Props) {
+/**
+ * Project tile: photo zooms and desaturates back to colour on hover, an orange
+ * shutter wipes up with the meta, and the title slides along.
+ */
+export function ProjectCard({ project: p, sizes, className, aspect = "aspect-[4/3]", size = "md", priority, index }: Props) {
   const meta = [p.category, p.city, p.year].filter(Boolean).join(" · ");
   return (
-    <Link
-      href={`/work/${p.slug}`}
-      className={cn("group block rounded-sm outline-offset-8", className)}
-      style={{ rotate: `${tilt}deg` }}
-    >
+    <Link href={`/work/${p.slug}`} data-cursor="View" className={cn("group block", className)}>
       <article>
-        <div className={cn("polaroid relative transition-transform duration-500 group-hover:-rotate-1 group-hover:scale-[1.015]", "pb-3")}>
-          <div className={cn("relative overflow-hidden bg-ink/5", aspect)}>
-            <Img
-              src={p.cover}
-              alt={p.coverAlt}
-              fill
-              sizes={sizes}
-              priority={priority}
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/80 via-ink/10 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-              <p className="translate-y-2 text-sm font-medium text-white transition-transform duration-300 group-hover:translate-y-0">
-                {meta}
-                {p.client && <span className="block text-white/85">for {p.client}</span>}
-              </p>
-            </div>
+        <div className={cn("relative overflow-hidden bg-ink-3", aspect)}>
+          <Img
+            src={p.cover}
+            alt={p.coverAlt}
+            fill
+            sizes={sizes}
+            priority={priority}
+            className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110"
+          />
+          <div className="absolute inset-x-0 bottom-0 translate-y-full bg-hot p-4 text-ink transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
+            <p className="label">{meta}</p>
+            {p.client && <p className="mt-1 text-sm">for {p.client}</p>}
           </div>
+          {index !== undefined && (
+            <span className="label absolute left-3 top-3 rounded-full bg-ink/70 px-2.5 py-1 text-bone backdrop-blur">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          )}
         </div>
-        <div className="relative z-10 -mt-7 ml-3 flex flex-wrap items-center gap-3">
-          <BrushTag
-            as="h3"
-            color={p.brush ?? "purple"}
-            rotate={-2}
-            className={size === "lg" ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}
+        <div className="mt-4 flex items-start justify-between gap-4">
+          <h3
+            className={cn(
+              "display transition-[transform,color] duration-500 group-hover:translate-x-2 group-hover:text-hot",
+              size === "lg" ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl",
+            )}
           >
             {p.shortTitle ?? p.title}
-          </BrushTag>
+          </h3>
+          <span aria-hidden className="mt-1 text-2xl transition-transform duration-500 group-hover:-rotate-45 group-hover:text-hot">
+            →
+          </span>
         </div>
-        <p className="mt-2 ml-3 inline-block rounded-full border border-ink/25 bg-white px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-ink-soft">
-          {p.category}
-        </p>
+        <p className="label mt-2 text-bone-soft">{p.category}</p>
       </article>
     </Link>
   );

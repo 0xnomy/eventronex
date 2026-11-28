@@ -41,11 +41,20 @@ export function WorkGrid({ cards }: { cards: Card[] }) {
               aria-pressed={on}
               onClick={() => select(c)}
               className={cn(
-                "min-h-11 rounded-full border-2 border-ink px-4 py-2 text-sm font-semibold transition-all",
-                on ? "-rotate-2 bg-highlight shadow-[3px_3px_0_var(--ink)]" : "bg-white hover:-rotate-1 hover:bg-highlight/40",
+                "label relative min-h-11 rounded-full border px-4 py-2 transition-colors",
+                on ? "border-hot text-ink" : "border-line text-bone hover:border-bone",
               )}
             >
-              {c ?? "All"} <span className="ml-1 text-ink-soft">({count})</span>
+              {on && (
+                <motion.span
+                  layoutId="work-filter"
+                  className="absolute inset-0 -z-0 rounded-full bg-hot"
+                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                />
+              )}
+              <span className="relative">
+                {c ?? "All"} <sup className="ml-0.5 opacity-60">{String(count).padStart(2, "0")}</sup>
+              </span>
             </button>
           );
         })}
@@ -56,17 +65,16 @@ export function WorkGrid({ cards }: { cards: Card[] }) {
         {active ? ` in ${active}` : ""}
       </p>
 
-      <ul className="columns-1 gap-8 sm:columns-2 lg:columns-3">
+      <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((c) => (
             <motion.li
               key={c.slug}
               layout
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.3 }}
-              className="mb-12 break-inside-avoid"
+              initial={{ opacity: 0, y: 40, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
               {c.node}
             </motion.li>

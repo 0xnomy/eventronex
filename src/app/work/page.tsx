@@ -3,8 +3,7 @@ import { projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/seo";
 import { ProjectCard } from "@/components/ProjectCard";
 import { WorkGrid } from "@/components/WorkGrid";
-import { SectionHeading } from "@/components/SectionHeading";
-import { PngDoodle } from "@/components/PngDoodle";
+import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata = pageMetadata({
@@ -14,8 +13,7 @@ export const metadata = pageMetadata({
   path: "/work",
 });
 
-const aspects = ["aspect-[4/3]", "aspect-[4/5]", "aspect-[1/1]", "aspect-[4/3]", "aspect-[3/4]", "aspect-[16/11]"];
-const tilts = [-1, 1.2, -0.6, 0.8, -1.4, 0.5];
+const aspects = ["aspect-[4/5]", "aspect-[4/5]", "aspect-[4/5]"];
 
 export default function WorkPage() {
   const cards = projects.map((p, i) => ({
@@ -24,9 +22,9 @@ export default function WorkPage() {
     node: (
       <ProjectCard
         project={p}
+        index={i}
         aspect={aspects[i % aspects.length]}
-        tilt={tilts[i % tilts.length]}
-        priority={i < 2}
+        priority={i < 3}
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />
     ),
@@ -34,21 +32,19 @@ export default function WorkPage() {
 
   return (
     <>
-      <section className="notebook notebook-spiral relative overflow-hidden pb-24 pt-14 md:pt-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pl-20">
-          <PngDoodle name="triangles-2" className="absolute right-6 top-10 hidden h-36 w-24 md:block" />
-          <SectionHeading
-            as="h1"
-            title="Our work"
-            intro="From a sketch on a napkin to a stage under the lights. Filter by chapter, then dive into the story behind each one."
-          />
+      <PageHero
+        kicker={`Our work — ${projects.length} projects`}
+        title="Our *work*"
+        intro="From a sketch on a napkin to a stage under the lights. Filter by chapter, then dive into the story behind each one."
+        marquee="Our work"
+      />
+      <section className="relative py-16 md:py-24">
+        <div className="shell">
           <Suspense
             fallback={
-              <ul className="columns-1 gap-8 sm:columns-2 lg:columns-3">
+              <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
                 {cards.map((c) => (
-                  <li key={c.slug} className="mb-12 break-inside-avoid">
-                    {c.node}
-                  </li>
+                  <li key={c.slug}>{c.node}</li>
                 ))}
               </ul>
             }

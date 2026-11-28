@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { services } from "@/content/services";
+import { waHref } from "@/content/site";
+import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { getProject } from "@/content/projects";
 import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 import { Img } from "@/components/Img";
-import { SectionHeading } from "@/components/SectionHeading";
-import { ServiceIcon } from "@/components/ServicePillar";
-import { Highlight } from "@/components/Highlight";
-import { BrushTag } from "@/components/BrushTag";
-import { Doodle } from "@/components/Doodle";
-import { PngDoodle } from "@/components/PngDoodle";
+import { ServiceIcon } from "@/components/ServiceIcon";
+import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
+import { SplitText } from "@/components/fx/SplitText";
+import { Parallax, Reveal } from "@/components/fx/Motion";
 
 export const metadata = pageMetadata({
   title: "Services: Event Management & Marketing Solutions",
@@ -22,85 +22,106 @@ export const metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <>
-      <section className="notebook notebook-spiral relative overflow-hidden pb-10 pt-14 md:pt-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pl-20">
-          <PngDoodle name="rain-lines" className="absolute right-10 top-10 hidden h-40 w-28 opacity-60 md:block" />
-          <SectionHeading
-            as="h1"
-            title="What we do best?"
-            intro="We Imagine. We Design. We Execute. Pick one service, or let one team handle the whole show, from the first concept to the final bow."
-          />
-          <nav aria-label="Services on this page">
-            <ul className="flex flex-wrap gap-3">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`} className="btn btn-ghost">
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </section>
+      <PageHero
+        kicker="Services"
+        title="What we do *best?*"
+        intro="We Imagine. We Design. We Execute. Pick one service, or let one team handle the whole show, from the first concept to the final bow."
+        marquee="We Imagine. We Design. We Execute."
+      >
+        <nav aria-label="Services on this page">
+          <ul className="flex flex-wrap gap-2">
+            {services.map((s, i) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="btn btn-line min-h-0 py-2 text-bone">
+                  <span className="text-hot">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{s.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHero>
 
       {services.map((s, i) => {
         const flip = i % 2 === 1;
         const related = s.projects.map(getProject).filter((p) => p !== undefined);
         return (
-          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className={cn("overflow-hidden py-20 md:py-28", flip && "bg-white/60")}>
-            <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
-              <div className={cn(flip && "lg:order-2")}>
+          <section
+            key={s.id}
+            id={s.id}
+            aria-labelledby={`${s.id}-title`}
+            className={cn("relative overflow-hidden border-b border-line py-24 md:py-32", flip && "light")}
+          >
+            <div className="shell">
+              <div className="flex items-start justify-between gap-6">
                 <ServiceIcon name={s.icon} />
-                <h2 id={`${s.id}-title`} className="mt-6 text-3xl sm:text-4xl">
-                  <Highlight rotate={flip ? 2 : -2}>{s.title}</Highlight>
-                </h2>
-                <p className="hand-title mt-6 text-3xl text-ink-soft">{s.blurb}</p>
-                <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                  {s.items.map((it, j) => (
-                    <li key={it} className="flex gap-3">
-                      <Doodle name="tick" color="var(--logo-coral)" strokeWidth={5} delay={j * 0.06} className="mt-1 h-5 w-6 shrink-0" />
-                      <span>{it}</span>
-                    </li>
-                  ))}
-                </ul>
-                {s.href && (
-                  <Link href={s.href} className="btn btn-ink mt-8 inline-flex">
-                    See the catalogue →
-                  </Link>
-                )}
+                <span aria-hidden className="display stroke-text text-[7rem] leading-none opacity-40 sm:text-[11rem]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
               </div>
-              <div className={cn("relative", flip && "lg:order-1")}>
-                <div className={cn("polaroid pb-[0.6rem]", flip ? "rotate-2" : "-rotate-2")}>
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <Img src={s.photo} alt={s.photoAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <SplitText id={`${s.id}-title`} text={s.title} className="display mt-6 max-w-5xl text-5xl sm:text-7xl lg:text-8xl" />
+
+              <div className="mt-14 grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
+                <div className={cn(flip && "lg:order-2")}>
+                  <Reveal>
+                    <p className="serif-i text-3xl leading-snug sm:text-4xl">{s.blurb}</p>
+                  </Reveal>
+                  <ul className="mt-10 border-t border-line">
+                    {s.items.map((it, j) => (
+                      <li key={it}>
+                        <Reveal delay={j * 0.05} y={20} className="group flex items-center gap-5 border-b border-line py-4">
+                          <span className="label w-8 text-hot">{String(j + 1).padStart(2, "0")}</span>
+                          <span className="text-lg transition-transform duration-500 group-hover:translate-x-2">{it}</span>
+                        </Reveal>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-10 flex flex-wrap gap-3">
+                    <a
+                      href={waHref(`Hi EventroneX! I'd like a quote for ${s.title}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn("btn", flip ? "btn-ink" : "btn-hot")}
+                    >
+                      <WhatsAppIcon className="h-4 w-4" />
+                      <span>Get a quote</span>
+                    </a>
+                    {s.href && (
+                      <Link href={s.href} className="btn btn-line">
+                        <span>See the catalogue →</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
-                <Doodle
-                  name={flip ? "sparkle" : "burst"}
-                  color="var(--logo-orange)"
-                  strokeWidth={4}
-                  className={cn("absolute -top-8 h-14 w-14", flip ? "-left-6" : "-right-6")}
-                />
+                <Reveal variant="clip" className={cn(flip && "lg:order-1")}>
+                  <Parallax amount={50} className="aspect-[4/3] rounded-[1.5rem]">
+                    <Img src={s.photo} alt={s.photoAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                  </Parallax>
+                </Reveal>
               </div>
-            </div>
 
-            {related.length > 0 && (
-              <div className="mx-auto mt-14 max-w-7xl px-5 sm:px-8">
-                <h3 className="hand-title text-3xl">See it in action</h3>
-                <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-6">
-                  {related.map((p, j) => (
-                    <li key={p.slug}>
-                      <Link href={`/work/${p.slug}`} className="inline-block transition-transform hover:-translate-y-0.5">
-                        <BrushTag color={p.brush ?? "purple"} rotate={j % 2 ? 1.5 : -1.5} className="text-xl sm:text-2xl" delay={j * 0.05}>
-                          {p.shortTitle ?? p.title}
-                        </BrushTag>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+              {related.length > 0 && (
+                <div className="mt-16">
+                  <h3 className="label opacity-60">See it in action</h3>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {related.map((p) => (
+                      <li key={p.slug}>
+                        <Link
+                          href={`/work/${p.slug}`}
+                          className={cn(
+                            "group inline-flex items-center gap-2 rounded-full border px-4 py-2 transition-colors hover:border-hot hover:bg-hot hover:text-ink",
+                            flip ? "border-ink/25" : "border-line",
+                          )}
+                        >
+                          <span className="font-display font-bold uppercase [font-variation-settings:'wdth'_80]">{p.shortTitle ?? p.title}</span>
+                          <span aria-hidden className="transition-transform group-hover:-rotate-45">→</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </section>
         );
       })}

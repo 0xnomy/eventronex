@@ -57,9 +57,11 @@ export const site = {
   ] satisfies Office[],
 } as const;
 
-export const whatsappHref = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
-  site.whatsapp.message,
-)}`;
+/** WhatsApp deep link with a pre-filled message (defaults to the generic quote request). */
+export const waHref = (message: string = site.whatsapp.message, number: string = site.whatsapp.number) =>
+  `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+
+export const whatsappHref = waHref();
 
 export const nav = [
   { href: "/work", label: "Work" },

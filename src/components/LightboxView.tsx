@@ -64,7 +64,7 @@ export default function LightboxView({
       plugins={[Counter]}
       render={{ slide: NextJsImage }}
       controller={{ closeOnBackdropClick: true }}
-      styles={{ container: { backgroundColor: "rgba(20, 20, 20, 0.94)" } }}
+      styles={{ container: { backgroundColor: "rgba(12, 12, 11, 0.96)" } }}
     />
   );
 }

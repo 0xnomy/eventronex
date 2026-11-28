@@ -1,51 +1,56 @@
 import { cn } from "@/lib/cn";
-import { Doodle, type DoodleName } from "./Doodle";
+import { SplitText } from "./fx/SplitText";
+import { Scramble } from "./fx/Scramble";
+import { Reveal } from "./fx/Motion";
 
 type Props = {
-  title: React.ReactNode;
-  kicker?: React.ReactNode;
+  /** Supports *accent* words (italic serif). */
+  title: string;
+  kicker?: string;
+  index?: string;
   intro?: React.ReactNode;
-  doodle?: DoodleName;
-  doodleColor?: string;
   align?: "left" | "center";
   as?: "h1" | "h2";
   className?: string;
+  titleClassName?: string;
   id?: string;
+  trigger?: "view" | "intro";
 };
 
-/** Big handwritten title with a self-drawing doodle underneath or beside it. */
+/** Mono kicker with index, huge condensed title that rises word by word, optional intro. */
 export function SectionHeading({
   title,
   kicker,
+  index,
   intro,
-  doodle = "underline",
-  doodleColor = "var(--ink)",
   align = "left",
   as = "h2",
   className,
+  titleClassName,
   id,
+  trigger = "view",
 }: Props) {
-  const Tag = as;
   const center = align === "center";
   return (
-    <div className={cn("mb-10 md:mb-14", center && "text-center", className)}>
-      {kicker && <p className="mb-3 font-punch text-sm font-extrabold uppercase tracking-[0.18em] text-ink-soft">{kicker}</p>}
-      <Tag
+    <div className={cn("mb-12 md:mb-16", center && "mx-auto text-center", className)}>
+      {(kicker || index) && (
+        <div className={cn("mb-6 flex items-center gap-3 text-bone-soft [.light_&]:text-ink/60", center && "justify-center")}>
+          {index && <span className="label text-hot">({index})</span>}
+          {kicker && <Scramble text={kicker} />}
+          <span aria-hidden className="h-px w-16 bg-current opacity-40" />
+        </div>
+      )}
+      <SplitText
+        as={as}
         id={id}
-        className={cn(
-          "hand-title relative inline-block text-[2.75rem] text-ink sm:text-6xl lg:text-7xl",
-          as === "h1" && "text-5xl sm:text-7xl lg:text-8xl",
-        )}
-      >
-        {title}
-        {doodle === "underline" ? (
-          <Doodle name="underlineLong" color={doodleColor} strokeWidth={3.5} className="absolute -bottom-5 left-0 h-auto w-full" />
-        ) : (
-          <Doodle name={doodle} color={doodleColor} strokeWidth={4} className="absolute -right-12 -top-6 h-12 w-12 sm:-right-16 sm:h-14 sm:w-14" />
-        )}
-      </Tag>
+        trigger={trigger}
+        text={title}
+        className={cn("display text-[3rem] sm:text-7xl lg:text-8xl", titleClassName)}
+      />
       {intro && (
-        <div className={cn("mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft", center && "mx-auto")}>{intro}</div>
+        <Reveal delay={0.2} className={cn("mt-7 max-w-2xl text-lg leading-relaxed opacity-75 sm:text-xl", center && "mx-auto")}>
+          <p>{intro}</p>
+        </Reveal>
       )}
     </div>
   );

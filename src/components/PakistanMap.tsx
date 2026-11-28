@@ -42,14 +42,14 @@ export function PakistanMap({ className }: { className?: string }) {
     >
       <motion.path
         d={d}
-        fill="var(--highlight)"
-        fillOpacity={0.18}
-        stroke="var(--ink)"
-        strokeWidth={3}
+        fill="var(--hot)"
+        fillOpacity={0.12}
+        stroke="var(--bone)"
+        strokeWidth={2}
         strokeLinejoin="round"
         strokeLinecap="round"
         initial={reduce ? false : { pathLength: 0, fillOpacity: 0 }}
-        whileInView={{ pathLength: 1, fillOpacity: 0.18 }}
+        whileInView={{ pathLength: 1, fillOpacity: 0.12 }}
         viewport={{ once: true }}
         transition={{ pathLength: { duration: 2.2, ease: "easeInOut" }, fillOpacity: { delay: 1.8, duration: 0.8 } }}
       />
@@ -64,23 +64,23 @@ export function PakistanMap({ className }: { className?: string }) {
             transition={{ type: "spring", stiffness: 300, damping: 14, delay: reduce ? 0 : 2 + i * 0.25 }}
             style={{ transformOrigin: `${x}px ${y}px` }}
           >
-            <g stroke="var(--logo-coral)" strokeWidth={3} strokeLinecap="round">
+            <g stroke="var(--hot)" strokeWidth={3} strokeLinecap="round">
               <path d={`M${x} ${y - 16} L${x} ${y - 26}`} />
               <path d={`M${x - 14} ${y - 10} L${x - 21} ${y - 17}`} />
               <path d={`M${x + 14} ${y - 10} L${x + 21} ${y - 17}`} />
             </g>
-            <circle cx={x} cy={y} r={10} fill="var(--logo-coral)" stroke="var(--ink)" strokeWidth={2.5} />
+            <circle cx={x} cy={y} r={10} fill="var(--hot)" stroke="var(--ink)" strokeWidth={2.5} />
             <circle cx={x} cy={y} r={3.5} fill="#fff" />
             <text
               x={x + c.dx}
               y={y + c.dy}
               textAnchor={c.anchor}
-              className="font-punch"
-              fontWeight={800}
+              className="font-mono uppercase"
+              fontWeight={500}
               fontSize={22}
-              fill="var(--ink)"
+              fill="var(--bone)"
               paintOrder="stroke"
-              stroke="var(--paper)"
+              stroke="var(--ink)"
               strokeWidth={6}
             >
               {c.name}

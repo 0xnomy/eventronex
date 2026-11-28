@@ -3,12 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, getBlogPost, sortedBlogPosts, type BlogBlock } from "@/content/blog";
 import { JsonLd, pageMetadata, absoluteUrl } from "@/lib/seo";
-import { site, whatsappHref } from "@/content/site";
+import { site, waHref } from "@/content/site";
 import { Img } from "@/components/Img";
-import { Highlight } from "@/components/Highlight";
-import { Doodle } from "@/components/Doodle";
-import { LowPolyBackground } from "@/components/LowPolyBackground";
 import { CtaBand } from "@/components/CtaBand";
+import { SplitText } from "@/components/fx/SplitText";
+import { Scramble } from "@/components/fx/Scramble";
+import { Parallax, Reveal } from "@/components/fx/Motion";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -36,17 +36,17 @@ const dateFmt = (iso: string) =>
 function Block({ block, i }: { block: BlogBlock; i: number }) {
   if (block.type === "h2") {
     return (
-      <h2 key={i} className="hand-title mt-10 text-3xl">
+      <h2 key={i} className="display mt-14 text-4xl sm:text-5xl">
         {block.text}
       </h2>
     );
   }
   if (block.type === "ul") {
     return (
-      <ul key={i} className="mt-4 space-y-2.5">
-        {block.items.map((it) => (
-          <li key={it} className="flex gap-3">
-            <Doodle name="tick" color="var(--logo-coral)" strokeWidth={5} className="mt-1 h-5 w-6 shrink-0" />
+      <ul key={i} className="mt-6 border-t border-line">
+        {block.items.map((it, j) => (
+          <li key={it} className="flex gap-4 border-b border-line py-3">
+            <span className="label mt-1.5 w-6 shrink-0 text-hot">{String(j + 1).padStart(2, "0")}</span>
             <span>{it}</span>
           </li>
         ))}
@@ -54,7 +54,7 @@ function Block({ block, i }: { block: BlogBlock; i: number }) {
     );
   }
   return (
-    <p key={i} className="mt-4 leading-relaxed text-ink">
+    <p key={i} className="mt-5 leading-relaxed text-bone/85">
       {block.text}
     </p>
   );
@@ -82,72 +82,74 @@ export default async function BlogPostPage({ params }: Params) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <LowPolyBackground className="overflow-hidden pb-10 pt-14 md:pt-20" inner="relative">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8">
-          <Highlight rotate={-2} className="text-xs sm:text-sm">
-            {post.category}
-          </Highlight>
-          <h1 className="hand-title relative mt-6 text-4xl text-ink sm:text-5xl lg:text-6xl">{post.title}</h1>
-          <p className="mt-4 text-sm font-medium text-ink-soft">
+      <section className="grid-bg relative overflow-hidden pt-[calc(var(--header-h)+4rem)] md:pt-[calc(var(--header-h)+6rem)]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_0%,rgba(255,90,31,0.18),transparent_55%)]" />
+        <div className="shell relative pb-12">
+          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-3 text-bone-soft">
+            <Link href="/blog" className="label link-u">
+              Blog
+            </Link>
+            <span aria-hidden>/</span>
+            <Scramble text={post.category} className="text-hot" />
+          </nav>
+          <SplitText as="h1" trigger="intro" text={post.title} className="display max-w-6xl text-5xl sm:text-7xl lg:text-8xl" />
+          <p className="label mt-8 text-bone-soft">
             {dateFmt(post.date)} · {post.readMins} min read
           </p>
         </div>
-      </LowPolyBackground>
+      </section>
 
-      <article className="relative py-10 md:py-14">
+      <article className="relative pb-16 md:pb-24">
+        <div className="shell">
+          <Reveal variant="clip">
+            <Parallax amount={60} className="aspect-[16/9] rounded-[1.5rem] lg:aspect-[21/9]">
+              <Img src={post.cover} alt={post.coverAlt} fill sizes="(min-width: 1280px) 1300px, 100vw" className="object-cover" priority />
+            </Parallax>
+          </Reveal>
+        </div>
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
-          <div className="polaroid -rotate-1 pb-[0.6rem]">
-            <div className="relative aspect-[16/9] overflow-hidden">
-              <Img src={post.cover} alt={post.coverAlt} fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover" priority />
-            </div>
-          </div>
-
-          <div className="mt-10 text-lg">
+          <div className="mt-14 text-lg">
             {post.body.map((b, i) => (
               <Block key={i} block={b} i={i} />
             ))}
           </div>
 
-          <div className="mt-12 rounded-2xl border-2 border-ink bg-white p-6 text-center shadow-[6px_6px_0_var(--ink)] sm:p-8">
-            <p className="hand-title text-2xl sm:text-3xl">Want help planning something like this?</p>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-yellow mt-5 inline-flex -rotate-1">
-              Get a Quote on WhatsApp
+          <div className="hot mt-16 rounded-[1.5rem] p-8 text-center sm:p-10">
+            <p className="display text-4xl sm:text-5xl">Want help planning something like this?</p>
+            <a href={waHref(`Hi EventroneX! I read "${post.title}" on your blog and I'd like a quote for my event.`)} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-7">
+              <span>Get a Quote on WhatsApp</span>
             </a>
           </div>
         </div>
       </article>
 
       {more.length > 0 && (
-        <section className="relative pb-24 md:pb-32">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <h2 className="hand-title text-3xl">More from the notebook</h2>
-            <div className="mt-8 grid gap-8 sm:grid-cols-3">
-              {more.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/blog/${p.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-lg border-2 border-ink bg-white shadow-[6px_6px_0_var(--ink)] transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-ink">
-                    <Img
-                      src={p.cover}
-                      alt={p.coverAlt}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, 100vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="hand-title text-xl leading-tight">{p.title}</h3>
-                  </div>
-                </Link>
+        <section className="relative border-t border-line py-20 md:py-28">
+          <div className="shell">
+            <h2 className="display text-5xl sm:text-6xl">More from the notebook</h2>
+            <div className="mt-10 grid gap-6 sm:grid-cols-3">
+              {more.map((p, i) => (
+                <Reveal key={p.slug} delay={i * 0.08}>
+                  <Link href={`/blog/${p.slug}`} data-cursor="Read" className="group block">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+                      <Img
+                        src={p.cover}
+                        alt={p.coverAlt}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, 100vw"
+                        className="object-cover grayscale transition-[transform,filter] duration-700 group-hover:scale-110 group-hover:grayscale-0"
+                      />
+                    </div>
+                    <h3 className="display mt-4 text-2xl transition-colors group-hover:text-hot sm:text-3xl">{p.title}</h3>
+                  </Link>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
       )}
 
-      <CtaBand />
+      <CtaBand message={`Hi EventroneX! I read "${post.title}" on your blog and I'd like a quote for my event.`} />
     </>
   );
 }

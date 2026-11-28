@@ -59,6 +59,13 @@ export const alts: Record<string, string> = {
   [`${P}/startup-summit-2024-karachi/event-11.jpg`]: "Speaker seated on stage beside the Innovation Showcase screen",
 
   // MICHELIN at Expo Center Lahore
+  // PakWheels Auto Show 2026 (Leao Tire)
+  [`${P}/pakwheels-auto-show-2026/event-01.jpg`]: "Leao Tire and Pak Punjab Tyres booth at PakWheels Auto Show 2026, Expo Center Lahore",
+  [`${P}/pakwheels-auto-show-2026/event-02.jpg`]: "Leao Tire lion mascot feature wall holding a tyre",
+  [`${P}/pakwheels-auto-show-2026/event-03.jpg`]: "Host posing with a Leao tyre in front of the product information wall",
+  [`${P}/pakwheels-auto-show-2026/event-04.jpg`]: "Visitors playing the Leao Tire spin-the-wheel prize game",
+  [`${P}/pakwheels-auto-show-2026/event-05.jpg`]: "Crowd walking up to the Leao Tire booth at the auto show",
+  [`${P}/pakwheels-auto-show-2026/event-06.jpg`]: "Leao Tire booth under construction during setup at Expo Center Lahore",
   [`${P}/michelin-expo-lahore/vision-3d-01.jpg`]: "3D render of the Pak Punjab Tyres booth with media wall, spin wheel and tyre displays",
   [`${P}/michelin-expo-lahore/event-01.jpg`]: "Finished booth at Expo Center Lahore with tyre plinths and MICHELIN Man graphics",
   [`${P}/michelin-expo-lahore/event-02.jpg`]: "Blue ‘Spin to Win’ prize wheel beside stacked MICHELIN tyres",

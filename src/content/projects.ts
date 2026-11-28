@@ -31,6 +31,8 @@ export type Project = {
   /** Matched render ↔ photo pairs for the Vision → Execution slider. */
   comparisons?: { vision: string; execution: string; caption?: string }[];
   links?: { label: string; href: string }[];
+  /** Vertical reels (Instagram-style), autoplayed muted on the case-study page. */
+  videos?: { src: string; poster: string; label: string }[];
   featured?: boolean;
   brush?: "purple" | "pink" | "blue";
 };
@@ -50,8 +52,44 @@ const bmun = img("bmun-2023");
 const isb = img("islamabad-street-food-festival");
 const wed = img("weddings");
 const merch = img("merchandise");
+const pw = img("pakwheels-auto-show-2026");
 
 export const projects: Project[] = [
+  {
+    slug: "pakwheels-auto-show-2026-leao-tire",
+    title: "Leao Tire booth at PakWheels Auto Show 2026, Lahore",
+    shortTitle: "PakWheels Auto Show 2026",
+    client: "Leao Tire",
+    partners: ["Pak Punjab Tyres"],
+    category: "Commercial",
+    city: "Lahore",
+    venue: "Expo Center Lahore",
+    year: "2026",
+    tagline: "Built for a better journey",
+    summary:
+      "A three-day brand activation for Leao Tire and Pak Punjab Tyres at PakWheels Auto Show 2026 in Lahore. We designed and built the booth, then ran the marketing around it: a lion-mascot feature wall, tyre displays, a spin-the-wheel game and on-site reels that kept the stand busy, on the floor and online, for all three days.",
+    whatWeDid: [
+      "Exhibition booth design and fabrication at Expo Center Lahore",
+      "Booth build and setup ahead of opening day",
+      "Leao Tire lion-mascot feature wall and “Global Presence” product graphics",
+      "Tyre display plinths and branded counter",
+      "Interactive spin-the-wheel prize activation for visitors",
+      "Three days of event marketing: on-site reels and social content with @leaotiresofficial and @pakpunjabtyres",
+    ],
+    cover: pw("event-01.jpg"),
+    coverAlt: "Finished Leao Tire and Pak Punjab Tyres booth at PakWheels Auto Show 2026 with tyre displays and a Global Presence wall",
+    execution: [pw("event-01.jpg"), pw("event-02.jpg"), pw("event-03.jpg"), pw("event-04.jpg"), pw("event-05.jpg"), pw("event-06.jpg")],
+    gallery: [],
+    videos: [
+      { src: pw("video-04.mp4"), poster: pw("video-04-poster.jpg"), label: "Booth tour with the host" },
+      { src: pw("video-05.mp4"), poster: pw("video-05-poster.jpg"), label: "The finished booth" },
+      { src: pw("video-03.mp4"), poster: pw("video-03-poster.jpg"), label: "Crowds at the stand" },
+      { src: pw("video-01.mp4"), poster: pw("video-01-poster.jpg"), label: "The build" },
+      { src: pw("video-02.mp4"), poster: pw("video-02-poster.jpg"), label: "Setting up" },
+    ],
+    featured: true,
+    brush: "blue",
+  },
   {
     slug: "startup-summit-2025-gb",
     title: "Startup Summit 2025, Gilgit-Baltistan",

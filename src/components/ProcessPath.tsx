@@ -112,8 +112,8 @@ export function ProcessPath({ steps, variant = "full", className }: Props) {
               )}
             </clipPath>
           </defs>
-          <path d={d} fill="none" stroke="var(--ink)" strokeOpacity="0.18" strokeWidth="2.5" strokeDasharray="2 9" strokeLinecap="round" />
-          <path d={d} fill="none" stroke="var(--highlight)" strokeWidth="7" strokeLinecap="round" clipPath={`url(#${clipId})`} />
+          <path d={d} fill="none" stroke="var(--bone)" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="3 8" strokeLinecap="round" />
+          <path d={d} fill="none" stroke="var(--hot)" strokeWidth="3" strokeLinecap="round" clipPath={`url(#${clipId})`} style={{ filter: "drop-shadow(0 0 8px rgba(255,90,31,.7))" }} />
         </svg>
       )}
 
@@ -150,9 +150,9 @@ export function ProcessPath({ steps, variant = "full", className }: Props) {
                   dots.current[i] = el;
                 }}
                 className={cn(
-                  "relative z-10 flex shrink-0 items-center justify-center rounded-full border-[3px] border-ink font-punch font-extrabold transition-all duration-500",
+                  "relative z-10 flex shrink-0 items-center justify-center rounded-full border font-mono font-medium transition-all duration-500",
                   compact ? "h-11 w-11 text-sm" : "h-14 w-14 text-base",
-                  on ? "scale-100 bg-highlight shadow-[3px_3px_0_var(--ink)]" : "scale-90 bg-paper",
+                  on ? "scale-110 border-hot bg-hot text-ink shadow-[0_0_30px_rgba(255,90,31,.55)]" : "scale-90 border-line bg-ink text-bone-soft",
                 )}
               >
                 {s.n}
@@ -161,11 +161,11 @@ export function ProcessPath({ steps, variant = "full", className }: Props) {
                 className={cn(
                   "transition-all duration-700",
                   compact ? "lg:max-w-[7.5rem]" : "max-w-md pt-1",
-                  on ? "translate-y-0 opacity-100" : "translate-y-2 opacity-70",
+                  on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-35",
                 )}
               >
-                <h3 className={cn("font-punch font-extrabold leading-snug", compact ? "text-sm" : "text-lg sm:text-xl")}>{s.title}</h3>
-                {!compact && <p className="hand-title mt-1.5 text-2xl text-ink-soft">{s.line}</p>}
+                <h3 className={cn("display", compact ? "text-xl leading-none" : "text-3xl sm:text-4xl")}>{s.title}</h3>
+                {!compact && <p className="mt-2 text-lg text-bone-soft">{s.line}</p>}
               </div>
             </li>
           );

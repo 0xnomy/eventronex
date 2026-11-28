@@ -11,7 +11,8 @@ type Props = {
 
 /**
  * EventroneX logo. "inline" pairs the multicolour knot mark with a live-text
- * wordmark (crisp at any size); "stacked" uses the original artwork.
+ * wordmark (crisp at any size, inherits the text colour); "stacked" uses the
+ * original artwork.
  */
 export function Logo({ variant = "inline", className, priority }: Props) {
   if (variant === "stacked") {
@@ -26,13 +27,19 @@ export function Logo({ variant = "inline", className, priority }: Props) {
     );
   }
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <Image src={mark} alt="" className="h-10 w-auto" sizes="48px" priority={priority} />
+    <span className={cn("group inline-flex items-center gap-2 min-[360px]:gap-2.5", className)}>
+      <Image
+        src={mark}
+        alt=""
+        className="h-8 w-auto transition-transform min-[360px]:h-9 duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:rotate-[360deg]"
+        sizes="48px"
+        priority={priority}
+      />
       <span className="flex flex-col leading-none">
-        <span className="text-[1.35rem] font-normal tracking-wide text-ink">EventroneX</span>
-        <span className="mt-1 border-t border-ink/60 pt-0.5 text-[0.62rem] tracking-[0.12em] text-ink-soft">
-          Planning Experiences
+        <span className="font-display text-[1.05rem] font-extrabold min-[360px]:text-[1.2rem] uppercase tracking-tight [font-variation-settings:'wdth'_110]">
+          EventroneX
         </span>
+        <span className="label mt-1 text-[0.55rem] tracking-[0.2em] opacity-60">Planning Experiences</span>
       </span>
     </span>
   );

@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
+import { motion } from "motion/react";
 import type { ImageInfo } from "@/lib/images";
 import { cn } from "@/lib/cn";
 import { Photo } from "./Photo";
@@ -41,13 +42,21 @@ export function Gallery({ items, variant = "masonry", className, label }: Props)
         )}
       >
         {items.map((it, i) => (
-          <li key={it.image.src} className="break-inside-avoid">
+          <motion.li
+            key={it.image.src}
+            className="break-inside-avoid"
+            initial={{ opacity: 0, y: 70 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: (i % 3) * 0.08 }}
+          >
             <button
               type="button"
+              data-cursor="Zoom"
               onClick={() => open(i)}
               className={cn(
                 "group block w-full text-left transition-transform duration-300",
-                variant === "polaroid" ? "polaroid hover:z-10 hover:scale-[1.03] hover:!rotate-0" : "overflow-hidden rounded-sm hover:-rotate-[0.6deg]",
+                variant === "polaroid" ? "overflow-hidden rounded-xl bg-bone p-2 hover:z-10 hover:scale-[1.04] hover:!rotate-0" : "overflow-hidden rounded-xl",
               )}
               style={variant === "polaroid" ? { rotate: `${tilts[i % tilts.length]}deg` } : undefined}
               aria-label={`Open image ${i + 1} of ${items.length}: ${it.alt}`}
@@ -61,12 +70,12 @@ export function Gallery({ items, variant = "masonry", className, label }: Props)
                     : "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                 }
                 className={cn(
-                  "h-auto w-full transition-transform duration-500",
-                  variant === "masonry" && "group-hover:scale-[1.03]",
+                  "h-auto w-full transition-[transform,filter] duration-700 ease-[cubic-bezier(.16,1,.3,1)]",
+                  variant === "masonry" && "grayscale-[30%] group-hover:scale-105 group-hover:grayscale-0",
                 )}
               />
             </button>
-          </li>
+          </motion.li>
         ))}
       </ul>
       {loaded && (

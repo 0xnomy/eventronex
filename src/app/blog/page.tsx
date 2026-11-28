@@ -2,9 +2,9 @@ import Link from "next/link";
 import { sortedBlogPosts } from "@/content/blog";
 import { pageMetadata } from "@/lib/seo";
 import { Img } from "@/components/Img";
-import { SectionHeading } from "@/components/SectionHeading";
-import { PngDoodle } from "@/components/PngDoodle";
+import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
+import { Reveal } from "@/components/fx/Motion";
 
 export const metadata = pageMetadata({
   title: "Blog: Event Planning, Marketing & Merchandise Ideas",
@@ -19,51 +19,48 @@ const dateFmt = (iso: string) =>
 export default function BlogIndexPage() {
   return (
     <>
-      <section className="notebook notebook-spiral relative overflow-hidden pb-10 pt-14 md:pt-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pl-20">
-          <PngDoodle name="rain-lines" className="absolute right-10 top-10 hidden h-40 w-28 opacity-60 md:block" />
-          <SectionHeading
-            as="h1"
-            title="Notes from the notebook"
-            intro="Guides and ideas on planning events, running campaigns and branding merchandise, from the team behind them."
-          />
-        </div>
-      </section>
+      <PageHero
+        kicker="Blog"
+        title="Notes from the *notebook*"
+        intro="Guides and ideas on planning events, running campaigns and branding merchandise, from the team behind them."
+        marquee="Notes from the notebook"
+      />
 
-      <section className="relative py-10 pb-24 md:pb-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="relative py-16 pb-24 md:pb-32">
+        <div className="shell">
+          <ul className="border-t border-line">
             {sortedBlogPosts.map((post, i) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group flex flex-col overflow-hidden rounded-lg border-2 border-ink bg-white shadow-[6px_6px_0_var(--ink)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-0.5deg]"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-ink">
-                  <Img
-                    src={post.cover}
-                    alt={post.coverAlt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <span
-                    className="inline-block w-fit rounded-full bg-paper px-3 py-1 text-xs font-semibold text-ink-soft"
-                    style={{ transform: `rotate(${i % 2 ? 1 : -1}deg)` }}
+              <li key={post.slug} className="border-b border-line">
+                <Reveal y={30}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    data-cursor="Read"
+                    className="group grid items-center gap-6 py-8 md:grid-cols-[4rem_1fr_18rem] md:gap-10 md:py-10"
                   >
-                    {post.category}
-                  </span>
-                  <h2 className="hand-title mt-4 text-2xl leading-tight">{post.title}</h2>
-                  <p className="mt-3 flex-1 text-ink-soft">{post.excerpt}</p>
-                  <p className="mt-5 text-sm font-medium text-ink-soft">
-                    {dateFmt(post.date)} · {post.readMins} min read
-                  </p>
-                </div>
-              </Link>
+                    <span className="label text-hot">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <span className="label text-bone-soft">
+                        {post.category} · {dateFmt(post.date)} · {post.readMins} min read
+                      </span>
+                      <h2 className="display mt-3 text-4xl transition-[color,transform] duration-500 group-hover:translate-x-3 group-hover:text-hot sm:text-5xl lg:text-6xl">
+                        {post.title}
+                      </h2>
+                      <p className="mt-4 max-w-2xl text-bone-soft">{post.excerpt}</p>
+                    </div>
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+                      <Img
+                        src={post.cover}
+                        alt={post.coverAlt}
+                        fill
+                        sizes="(min-width: 768px) 288px, 100vw"
+                        className="object-cover grayscale transition-[transform,filter] duration-700 group-hover:scale-110 group-hover:grayscale-0"
+                      />
+                    </div>
+                  </Link>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
