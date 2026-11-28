@@ -30,6 +30,7 @@ export const services: Service[] = [
       "Conferences and summits",
       "Product launches",
       "Exhibitions",
+      "Birthday parties and private celebrations",
     ],
     photo: "/images/projects/startup-summit-2025-gb/event-04.jpg",
     photoAlt: "Wide view of the finished Startup Summit stage with truss lights and LED backdrop",

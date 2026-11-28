@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { nav, site, whatsappHref } from "@/content/site";
+import { landings } from "@/content/landing";
 import { Scramble } from "./fx/Scramble";
 
 const WORD = "EVENTRONEX";
@@ -79,12 +80,24 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
+          <nav aria-label="Event services by city" className="mt-16 border-t border-line pt-8">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1">
+              {landings.map((l) => (
+                <li key={l.slug}>
+                  <Link href={`/${l.slug}`} className="link-u inline-flex min-h-11 items-center text-bone transition-colors hover:text-hot">
+                    {l.linkLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
             <nav aria-label="Footer">
               <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                {nav.map((n) => (
+                {[...nav, { href: "/terms", label: "Terms" }, { href: "/privacy", label: "Privacy" }].map((n) => (
                   <li key={n.href}>
-                    <Link href={n.href} className="label text-bone-soft transition-colors hover:text-hot">
+                    <Link href={n.href} className="label inline-flex min-h-11 items-center text-bone-soft transition-colors hover:text-hot">
                       {n.label}
                     </Link>
                   </li>

@@ -18,6 +18,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { Hero } from "@/components/home/Hero";
 import { Tapes } from "@/components/home/Tapes";
 import { Showreel } from "@/components/home/Showreel";
+import { homeFaqs } from "@/content/landing";
+import { Faq } from "@/components/Faq";
 import { AboutIntro, BlogTeaser, ContactTeaser, LatestEvent, MerchTeaser } from "@/components/home/Sections";
 import { HoverList } from "@/components/fx/HoverList";
 import { HorizontalScroll } from "@/components/fx/HorizontalScroll";
@@ -30,6 +32,8 @@ const heroShots: { src: string; caption: string; slug: string }[] = [
   { src: "/images/projects/startup-summit-2024-karachi/event-02.jpg", caption: "Startup Summit", slug: "startup-summit-2024-karachi" },
   { src: "/images/projects/michelin-expo-lahore/event-01.jpg", caption: "MICHELIN booth", slug: "michelin-expo-lahore" },
   { src: "/images/projects/terichmir-expedition-2025/event-05.jpg", caption: "Terichmir 2025", slug: "terichmir-expedition-2025" },
+  { src: "/images/projects/startup-summit-2025-gb/event-01.jpg", caption: "Startup Summit GB", slug: "startup-summit-2025-gb" },
+  { src: "/images/projects/akdn-mou-serena/event-03.jpg", caption: "AKDN MoU signing", slug: "akdn-mou-serena" },
 ];
 
 const chapters: { category: Category; title: string; line: string }[] = [
@@ -252,6 +256,8 @@ export default function HomePage() {
       </section>
 
       <BlogTeaser index="09" />
+
+      <Faq faqs={homeFaqs} />
 
       <ContactTeaser index="10" />
 

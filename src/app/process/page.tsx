@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { SplitText } from "@/components/fx/SplitText";
 
 export const metadata = pageMetadata({
-  title: "Our Process: 11 Steps from First Doodle to Final Archive",
+  title: "How We Plan Events: Our 11-Step Event Management Process",
   description:
     "How EventroneX plans events: consultation, concept, budget, venue, vendors, execution, on-site coordination, evaluation, reporting, follow-up and archive.",
   path: "/process",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { intro } from "@/lib/intro";
 
@@ -9,7 +10,9 @@ const SEEN = "ex-intro";
 
 /** First-load curtain: a 0→100 counter and the wordmark, then a hard wipe upward. */
 export function Preloader() {
-  const [show, setShow] = useState(true);
+  // Only the home page gets the curtain; deep links (search traffic) render instantly.
+  const home = usePathname() === "/";
+  const [show, setShow] = useState(home);
   const n = useMotionValue(0);
   const txt = useTransform(n, (v) => String(Math.round(v)).padStart(3, "0"));
   const bar = useTransform(n, (v) => `${v}%`);
@@ -20,13 +23,13 @@ export function Preloader() {
       seen = !!sessionStorage.getItem(SEEN);
     } catch {}
     // Returning visitors (same tab session) and reduced-motion users skip the curtain.
-    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!home || seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       intro.finish();
       const t = setTimeout(() => setShow(false), 0);
       return () => clearTimeout(t);
     }
     const c = animate(n, 100, {
-      duration: 1.2,
+      duration: 1,
       ease: [0.7, 0, 0.2, 1],
       onComplete: () => {
         try {
@@ -37,6 +40,7 @@ export function Preloader() {
       },
     });
     return () => c.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- first load only
   }, [n]);
 
   return (

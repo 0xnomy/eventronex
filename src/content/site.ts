@@ -16,9 +16,12 @@ export const site = {
   tagline: "We Imagine. We Design. We Execute.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://eventronex.com",
   description:
-    "EventroneX is a full-service event management and marketing company: corporate events, conferences, exhibitions, brand activations, digital campaigns and customized merchandise across Lahore, Karachi and Islamabad, with services nationwide.",
+    "EventroneX is an event management company in Islamabad, Rawalpindi, Lahore and Karachi: corporate events, conferences, birthdays, exhibition stalls, brand activations, digital marketing and customized merchandise, with services nationwide. Get a quote on WhatsApp.",
   about:
     "EventroneX is a full-service event management and marketing company that brings brands to life through creative experiences and strategic communication. From corporate events and conferences to integrated marketing campaigns and customized brand merchandise, we combine creativity, strategy and seamless execution to deliver experiences that connect brands with their audiences. We operate in Islamabad, Lahore and Karachi and provide services nationwide.",
+  /** Short version of `about` for small screens. */
+  aboutShort:
+    "EventroneX is a full-service event management and marketing company. From corporate events and conferences to campaigns and branded merchandise, we bring brands to life in Islamabad, Lahore, Karachi and nationwide.",
   email: "eventronex@gmail.com",
   phones: [
     { display: "+92 348 5139418", tel: "+923485139418" },

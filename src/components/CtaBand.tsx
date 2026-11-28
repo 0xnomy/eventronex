@@ -1,6 +1,7 @@
 import { waHref } from "@/content/site";
 import { SplitText } from "./fx/SplitText";
-import { Magnetic, Marquee, SpinBadge } from "./fx/Motion";
+import { Magnetic, Marquee } from "./fx/Motion";
+import { WhatsAppIcon } from "./WhatsAppFab";
 
 export function CtaBand({
   title = "Let's make this a crescendo of success together!",
@@ -32,15 +33,23 @@ export function CtaBand({
               href={waHref(message)}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor="Let's go"
+              data-cursor="Chat"
               aria-label="Chat on WhatsApp for a quote (opens in a new tab)"
               className="group block"
             >
-              <SpinBadge text="Chat on WhatsApp for a quote" className="h-56 w-56 text-ink sm:h-64 sm:w-64">
-                <span className="flex h-28 w-28 items-center justify-center rounded-full bg-ink text-4xl text-hot transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-45 sm:h-32 sm:w-32">
-                  →
+              <span className="flex flex-col items-center gap-5">
+                <span className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52">
+                  {/* Expanding "ping" rings so the eye goes straight to WhatsApp */}
+                  <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-whatsapp/45 [animation-duration:2.2s]" />
+                  <span aria-hidden className="absolute inset-3 animate-ping rounded-full bg-whatsapp/30 [animation-delay:0.7s] [animation-duration:2.2s]" />
+                  <span className="relative flex h-full w-full items-center justify-center rounded-full bg-whatsapp text-ink shadow-[0_20px_60px_-15px_rgba(12,12,11,0.6)] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
+                    <WhatsAppIcon className="h-24 w-24 motion-safe:animate-[wa-wiggle_2.6s_ease-in-out_infinite] sm:h-28 sm:w-28" />
+                  </span>
                 </span>
-              </SpinBadge>
+                <span className="rounded-full bg-ink px-5 py-3 font-mono text-sm font-medium uppercase tracking-[0.14em] text-bone transition-colors group-hover:bg-bone group-hover:text-ink">
+                  Chat on WhatsApp →
+                </span>
+              </span>
             </a>
           </Magnetic>
         </div>

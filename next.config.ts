@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Advertise agent-friendly resources (RFC 8288).
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: '</llms.txt>; rel="describedby"; type="text/plain", </md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml"',
+          },
+        ],
+      },
+      {
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
       },

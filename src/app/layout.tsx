@@ -24,7 +24,7 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
-const defaultTitle = "EventroneX | Event Management & Marketing Solutions in Lahore, Karachi & Islamabad";
+const defaultTitle = "Event Management Company in Islamabad, Lahore & Karachi | EventroneX";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -32,19 +32,19 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "event management Pakistan",
-    "wedding planner Lahore",
-    "wedding planner Karachi",
-    "event planner Islamabad",
-    "corporate events Pakistan",
-    "brand activation",
-    "event production",
-    "exhibition booth design",
-    "digital marketing agency",
-    "corporate events and conferences",
+    "event management company Islamabad",
+    "event management company Lahore",
+    "event management company Karachi",
+    "best event manager in Islamabad",
+    "event planner Rawalpindi",
+    "birthday event management",
+    "birthday party planner Islamabad",
+    "corporate event management Pakistan",
+    "conference organizer Pakistan",
+    "exhibition stall design Lahore",
+    "brand activation agency Pakistan",
+    "event marketing agency",
     "corporate gifts Pakistan",
-    "customized merchandise",
-    "experiential marketing",
   ],
   alternates: { canonical: "/" },
   openGraph: {

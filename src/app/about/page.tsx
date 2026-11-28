@@ -13,7 +13,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Counter, Magnetic, Parallax, Reveal } from "@/components/fx/Motion";
 
 export const metadata = pageMetadata({
-  title: "About Us: Event Creators in Islamabad, Lahore & Karachi",
+  title: "About EventroneX: Event Management Company in Islamabad, Lahore & Karachi",
   description:
     "Meet EventroneX: a full-service event management and marketing company operating in Islamabad, Lahore and Karachi and serving clients nationwide.",
   path: "/about",

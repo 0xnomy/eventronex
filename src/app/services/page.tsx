@@ -13,9 +13,9 @@ import { SplitText } from "@/components/fx/SplitText";
 import { Parallax, Reveal } from "@/components/fx/Motion";
 
 export const metadata = pageMetadata({
-  title: "Services: Event Management & Marketing Solutions",
+  title: "Event Management Services: Corporate Events, Birthdays, Exhibitions & Marketing",
   description:
-    "Event management and execution, event design and production, digital marketing, branding, customized merchandise and corporate gifts, brand activations and corporate communications. EventroneX does it all in-house.",
+    "Event management services in Islamabad, Lahore and Karachi: corporate events, conferences, birthday parties, event design and production, exhibition stalls, brand activations, digital marketing and corporate gifts, all in-house.",
   path: "/services",
 });
 

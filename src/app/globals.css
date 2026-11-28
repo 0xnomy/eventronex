@@ -40,6 +40,25 @@
     transform: translateX(-50%);
   }
 }
+@keyframes wa-wiggle {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  75% {
+    transform: rotate(-12deg) scale(1.08);
+  }
+  80% {
+    transform: rotate(10deg) scale(1.08);
+  }
+  85% {
+    transform: rotate(-8deg) scale(1.05);
+  }
+  90% {
+    transform: rotate(6deg);
+  }
+}
 @keyframes blink {
   to {
     visibility: hidden;
@@ -67,6 +86,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
   scroll-padding-top: calc(var(--header-h) + 1rem);
   background: var(--ink);
 }

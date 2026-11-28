@@ -7,9 +7,9 @@ import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata = pageMetadata({
-  title: "Our Work: Weddings, Corporate Events, Brand Activations & Retail Design",
+  title: "Our Work: Corporate Events, Exhibitions & Brand Activations in Pakistan",
   description:
-    "Portfolio of EventroneX events across Pakistan: Startup Summits, MICHELIN brand activation, weddings, store remodels, festivals and branded merchandise.",
+    "Portfolio of EventroneX events across Pakistan: PakWheels Auto Show 2026 booth, Startup Summits, MICHELIN brand activation, conferences, festivals, celebrations, store design and branded merchandise.",
   path: "/work",
 });
 

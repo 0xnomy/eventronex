@@ -19,6 +19,8 @@ export type Project = {
   city?: string;
   venue?: string;
   year?: string;
+  /** ISO date (or year-month) the event took place, when known. */
+  date?: string;
   tagline?: string;
   summary: string; // 1–2 sentences
   whatWeDid: string[]; // scope bullets
@@ -65,6 +67,7 @@ export const projects: Project[] = [
     city: "Lahore",
     venue: "Expo Center Lahore",
     year: "2026",
+    date: "2026-11",
     tagline: "Built for a better journey",
     summary:
       "A three-day brand activation for Leao Tire and Pak Punjab Tyres at PakWheels Auto Show 2026 in Lahore. We designed and built the booth, then ran the marketing around it: a lion-mascot feature wall, tyre displays, a spin-the-wheel game and on-site reels that kept the stand busy, on the floor and online, for all three days.",

@@ -6,7 +6,7 @@ import { SplitText } from "@/components/fx/SplitText";
 import { Magnetic, Reveal } from "@/components/fx/Motion";
 
 export const metadata = pageMetadata({
-  title: "Contact Us: Get a Quote on WhatsApp",
+  title: "Contact EventroneX: Event Planners in Islamabad, Lahore & Karachi",
   description:
     "Chat with EventroneX on WhatsApp for a quote on your corporate event, conference, brand activation, marketing campaign or corporate gifts in Lahore, Karachi, Islamabad or anywhere in Pakistan. +92 348 5139418.",
   path: "/contact",

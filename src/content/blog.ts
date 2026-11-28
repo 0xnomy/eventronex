@@ -24,6 +24,74 @@ const ul = (items: string[]): BlogBlock => ({ type: "ul", items });
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "choose-event-management-company-islamabad-lahore-karachi",
+    title: "How to Choose the Best Event Management Company in Islamabad, Lahore or Karachi",
+    excerpt:
+      "Eight questions to ask before you hire an event manager for a corporate event, conference, exhibition or birthday, and the red flags to watch for.",
+    date: "2026-11-28",
+    readMins: 6,
+    category: "Event planning",
+    cover: "/images/projects/pakwheels-auto-show-2026/event-01.jpg",
+    coverAlt: "Leao Tire booth by EventroneX at PakWheels Auto Show 2026, Expo Center Lahore",
+    body: [
+      p(
+        "Search for an event management company in Islamabad, Lahore or Karachi and you'll find hundreds of names. Some are décor suppliers, some are freelancers with a phone, and a few are full teams that can design, build, run and market an event. Here's how to tell them apart before you hand over your budget.",
+      ),
+      h2("1. Ask to see real events, not stock photos"),
+      p(
+        "A serious event manager shows you finished events with client names, venues and dates. Even better: the 3D design next to a photo of what was actually built. If every picture looks like it came from Pinterest, keep looking.",
+      ),
+      h2("2. Check they do the whole job in-house"),
+      p(
+        "The more hand-offs between planners, designers, fabricators and marketers, the more that slips. Ask who does each part:",
+      ),
+      ul([
+        "Concept and theme",
+        "3D design and visualization",
+        "Fabrication, stage, lighting and sound",
+        "Vendors and logistics",
+        "On-site coordination on the day",
+        "Event branding, printing and merchandise",
+        "Social media and marketing before, during and after",
+      ]),
+      h2("3. Make sure they know your city"),
+      p(
+        "Venues, permits, vendors and traffic are different in Islamabad and Rawalpindi, Lahore and Karachi. A local office means your planner can do site visits, fix problems on the day and knows which venues actually deliver what they promise.",
+      ),
+      h2("4. Ask for an itemised quote"),
+      p(
+        "One lump sum hides surprises. A good quote breaks down venue, production, décor, staffing, printing and marketing so you can see where the money goes and trim with confidence.",
+      ),
+      h2("5. Ask how they handle changes"),
+      p(
+        "Guest counts move, speakers cancel and the weather changes. Ask what happens when plans change a week before. Flexible teams have a process for it; rigid ones send a new invoice.",
+      ),
+      h2("6. Look at the type of events they run"),
+      p(
+        "Running a conference for 500 people is different from a kids' birthday or an exhibition booth at Expo Center. Pick a company that has done your kind of event, or one that clearly covers corporate events, exhibitions and private celebrations under one roof.",
+      ),
+      h2("7. Ask who you'll talk to"),
+      p(
+        "You want one point of contact who answers quickly. Many clients in Pakistan prefer WhatsApp for this: it's fast, everyone's on it and the whole brief stays in one thread.",
+      ),
+      h2("8. Ask what happens after the event"),
+      p(
+        "A wrap-up report, settled vendors, photos and files delivered, and a follow-up call are signs of a team that wants your next event too.",
+      ),
+      h2("Red flags"),
+      ul([
+        "No portfolio with real client names",
+        "A quote with no breakdown",
+        "No local office or site visits",
+        "Slow or vague answers before you've even paid",
+        "Different people promising different things",
+      ]),
+      p(
+        "EventroneX plans and produces corporate events, conferences, exhibitions, brand activations and birthdays from offices in Islamabad/Rawalpindi, Lahore and Karachi. Send us your event type, date, city and guest count on WhatsApp and we'll put together an itemised quote.",
+      ),
+    ],
+  },
+  {
     slug: "plan-corporate-conference-pakistan",
     title: "How to Plan a Corporate Conference in Lahore, Karachi or Islamabad",
     excerpt:

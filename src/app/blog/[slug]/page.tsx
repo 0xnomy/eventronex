@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, getBlogPost, sortedBlogPosts, type BlogBlock } from "@/content/blog";
-import { JsonLd, pageMetadata, absoluteUrl } from "@/lib/seo";
+import { JsonLd, pageMetadata, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 import { site, waHref } from "@/content/site";
 import { Img } from "@/components/Img";
 import { CtaBand } from "@/components/CtaBand";
@@ -82,6 +82,7 @@ export default async function BlogPostPage({ params }: Params) {
   return (
     <>
       <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])} />
       <section className="grid-bg relative overflow-hidden pt-[calc(var(--header-h)+4rem)] md:pt-[calc(var(--header-h)+6rem)]">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_0%,rgba(255,90,31,0.18),transparent_55%)]" />
         <div className="shell relative pb-12">

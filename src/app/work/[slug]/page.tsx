@@ -6,7 +6,7 @@ import { altFor } from "@/content/alts";
 import { imageInfo } from "@/lib/images";
 import { waHref } from "@/content/site";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
-import { JsonLd, pageMetadata, projectJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, JsonLd, pageMetadata, projectJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 import { Img } from "@/components/Img";
 import { Gallery, type GalleryItem } from "@/components/Gallery";
@@ -97,6 +97,7 @@ export default async function CaseStudyPage({ params }: Params) {
   return (
     <>
       <JsonLd data={projectJsonLd(p)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }, { name: p.title, path: `/work/${p.slug}` }])} />
 
       {/* Hero */}
       <section className="grid-bg relative overflow-hidden pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">

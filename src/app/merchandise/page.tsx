@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/fx/Motion";
 
 export const metadata = pageMetadata({
-  title: "Customized Merchandise & Corporate Gifts",
+  title: "Customized Merchandise & Corporate Gifts in Pakistan",
   description:
     "Branded corporate goodies, promotional merchandise, customized gift boxes, welcome kits, employee gifts, event giveaways and personalized merchandise from EventroneX. Message us on WhatsApp for pricing.",
   path: "/merchandise",

@@ -25,7 +25,8 @@ export function AboutIntro() {
           <span className="h-2 w-2 rounded-full bg-hot" />
           <Scramble text="About EventroneX" />
         </div>
-        <ScrollLit text={site.about} className="max-w-6xl text-[1.65rem] font-medium leading-[1.2] tracking-tight sm:text-4xl lg:text-5xl" />
+        <ScrollLit text={site.aboutShort} className="text-[1.55rem] font-medium leading-[1.22] tracking-tight sm:text-3xl md:hidden" />
+        <ScrollLit text={site.about} className="hidden max-w-6xl text-4xl font-medium leading-[1.2] tracking-tight md:block lg:text-5xl" />
         <div className="mt-12 flex flex-wrap gap-3">
           <Link href="/about" className="btn btn-line text-bone">
             <span>About us →</span>
