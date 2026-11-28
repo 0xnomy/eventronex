@@ -18,7 +18,7 @@ export const site = {
   description:
     "EventroneX is an event management company in Islamabad, Rawalpindi, Lahore and Karachi: corporate events, conferences, birthdays, exhibition stalls, brand activations, digital marketing and customized merchandise, with services nationwide. Get a quote on WhatsApp.",
   about:
-    "EventroneX is a full-service event management and marketing company that brings brands to life through creative experiences and strategic communication. From corporate events and conferences to integrated marketing campaigns and customized brand merchandise, we combine creativity, strategy and seamless execution to deliver experiences that connect brands with their audiences. We operate in Islamabad, Lahore and Karachi and provide services nationwide.",
+    "EventroneX is a full-service event management and marketing company. From corporate events and conferences to marketing campaigns and branded merchandise, we combine creativity, strategy and seamless execution to bring brands to life in Islamabad, Lahore, Karachi and nationwide.",
   /** Short version of `about` for small screens. */
   aboutShort:
     "EventroneX is a full-service event management and marketing company. From corporate events and conferences to campaigns and branded merchandise, we bring brands to life in Islamabad, Lahore, Karachi and nationwide.",
